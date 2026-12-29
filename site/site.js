@@ -5,6 +5,14 @@ const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(0.2, 0, 0.2, 1)';
 
+// Chat apps paint the bar beside a link in the gold of the trace. The browser gets the ground of the page.
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const paint = () => {
+    document.querySelector('meta[name="theme-color"]').content = dark.matches ? '#0c2226' : '#eef1ef';
+};
+dark.addEventListener('change', paint);
+paint();
+
 // The trace.
 
 const foot = document.querySelector('footer');

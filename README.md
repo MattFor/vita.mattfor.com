@@ -32,6 +32,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d site
 
 Open `http://127.0.0.1:8000/` in a browser.
 
+The link preview `site/share.gif` is a recording of `share/index.html`, which drives the window of the start page.
+
 Run the checks:
 
 ```sh

@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- The link preview site/share.gif is a recording of this page in the dark theme, from a web server at the root of the repository. -->
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Link preview</title>
+    <link rel="stylesheet" href="../site/site.css" />
+    <link rel="stylesheet" href="../site/window/window.css" />
+    <style>
+        @font-face {
+            font-family: 'Barlow Semi Condensed';
+            font-weight: 500;
+            src: url('../site/fonts/barlow-semi-condensed-medium.woff2');
+        }
+        @font-face {
+            font-family: 'Barlow Semi Condensed';
+            font-weight: 600;
+            src: url('../site/fonts/barlow-semi-condensed-semibold.woff2');
+        }
+        *,
+        ::before,
+        ::after {
+            transition: none !important;
+            animation: none !important;
+        }
+        body {
+            position: relative;
+            width: 1200px;
+            height: 630px;
+            margin: 0;
+            overflow: hidden;
+            background: var(--mask);
+            color: var(--silk);
+            font-family: var(--barlow);
+        }
+        .title {
+            position: absolute;
+            top: 24px;
+            left: 48px;
+            margin: 0;
+            font-size: 76px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+        main {
+            position: absolute;
+            top: 136px;
+            left: 40px;
+            width: 940px;
+            transform: scale(1.2);
+            transform-origin: 0 0;
+        }
+        #window {
+            width: 940px;
+            height: 398px;
+        }
+        #reset {
+            display: none !important;
+        }
+        #pointer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: none;
+        }
+    </style>
+    <body>
+        <div class="title">Control a PS Vita from a computer</div>
+        <main>
+            <button id="reset" hidden></button>
+            <div class="win" id="window" tabindex="-1"></div>
+        </main>
+        <svg id="pointer" width="36" height="52" viewBox="0 0 18 26">
+            <path d="M1.5 1.5V19.5L5.8 15.4L8.9 22.8L12.2 21.4L9.2 14.2H15.2Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+        <script type="module">
+            import { mount } from '../site/window/window.js';
+            // Each change is there at once
+            Element.prototype.animate = () => ({ finished: Promise.resolve(), cancel() {}, finish() {} });
+            const place = document.querySelector('#window');
+            mount(place);
+            place.dispatchEvent(new Event('pointerdown'));
+            const by = (selector, text) => [...document.querySelectorAll(selector)].find((node) => !text || node.textContent.includes(text));
+            const key = (type, code) => document.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+            const tab = (name) => () => by(`#tab-${name}`);
+            tab('screen')().click();
+
+            // Milliseconds. The pointer needs 600 for each way, and the loop ends with the click on Screen.
+            const clicks = [
+                [3900, tab('files')],
+                [5100, () => by('#window [role=option]', '091500')],
+                [6300, () => by('#window button', 'Copy to computer')],
+                [7300, tab('transfers')],
+                [10400, tab('apps')],
+                [11500, () => by('#window [role=option]', 'Marbles')],
+                [12800, tab('screen')]
+            ];
+            const steps = [
+                [1000, () => key('keydown', 'KeyD')],
+                [1900, () => key('keydown', 'KeyX')],
+                [2050, () => key('keyup', 'KeyX')],
+                [3200, () => key('keyup', 'KeyD')],
+                ...clicks.slice(0, -1).map(([time, find]) => [time, () => find().click()])
+            ].sort(([a], [b]) => a - b);
+
+            const pointer = document.querySelector('#pointer');
+            const spot = (node) => {
+                const box = node.getBoundingClientRect();
+                // Beside the name of a section, not over it
+                return node.role === 'tab' ? [box.x + 104, box.y + box.height * 0.45] : [box.x + box.width / 2, box.y + box.height * 0.6];
+            };
+            let here = spot(tab('screen')());
+            let way = null;
+            window.seek = (ms) => {
+                while (steps[0]?.[0] <= ms) steps.shift()[1]();
+                const next = clicks.find(([time]) => ms > time - 600 && ms <= time);
+                if (next && way?.next !== next) way = { next, from: here, to: spot(next[1]()) };
+                if (next) {
+                    const part = (1 - Math.cos((Math.PI * (ms - next[0] + 600)) / 600)) / 2;
+                    here = way.from.map((from, i) => from + (way.to[i] - from) * part);
+                }
+                pointer.style.transform = `translate(${here[0]}px, ${here[1]}px)`;
+            };
+        </script>
+    </body>
+</html>
