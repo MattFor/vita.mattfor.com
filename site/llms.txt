@@ -7,9 +7,9 @@ Four programs written in Rust and C under the MIT licence for a modded PS Vita o
 ## Pages
 
 - [Overview](https://vita.mattfor.com/): Interactive Vita Desktop simulation, program summaries, hardware test status, safety limits and releases.
-- [Set up the Vita](https://vita.mattfor.com/set-up/): Console set-up with Vita Setup QR code or manual steps, Linux udev rule, troubleshooting and removal.
-- [Drive and command line](https://vita.mattfor.com/command-line/): Vita Driver installation, Linux drive, `vita` commands, crash dump decoding, scripting and Rust libraries.
-- [A PS Vita for AI agents](https://vita.mattfor.com/ai-agents/): Vita MCP installation, client configuration, 14 tool descriptions and safety limits.
+- [Set up the Vita](https://vita.mattfor.com/set-up): Console set-up with Vita Setup QR code or manual steps, Linux udev rule, troubleshooting and removal.
+- [Drive and command line](https://vita.mattfor.com/command-line): Vita Driver installation, Linux drive, `vita` commands, crash dump decoding, scripting and Rust libraries.
+- [A PS Vita for AI agents](https://vita.mattfor.com/ai-agents): Vita MCP installation, client configuration, 14 tool descriptions and safety limits.
 
 ## Source and Documentation
 
