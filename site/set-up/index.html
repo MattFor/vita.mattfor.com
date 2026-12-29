@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1ef" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c2226" />
+        <meta name="darkreader-lock" />
+        <title>Set up the Vita: Vita Setup, VitaCompanion and vitastream</title>
+        <meta name="description" content="Install VitaCompanion 1.13 and vitastream 2.5 on a modded PS Vita with Vita Setup or by hand, connect over USB or Wi-Fi, and undo changes." />
+        <link rel="canonical" href="https://vita.mattfor.com/set-up/" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/fonts/barlow-semi-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/barlow-semi-condensed-medium.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/site.css" />
+        <script src="/site.js" type="module"></script>
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://vita.mattfor.com/set-up/" />
+        <meta property="og:title" content="Set up the Vita" />
+        <meta property="og:description" content="Install VitaCompanion 1.13 and vitastream 2.5 on a modded PS Vita with Vita Setup or by hand, connect over USB or Wi-Fi, and undo changes." />
+        <meta property="og:image" content="https://vita.mattfor.com/preview-3.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The file explorer of Vita Desktop with the pictures of a simulated console" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <a class="skip" href="#main">To the content</a>
+        <header class="top">
+            <a class="mark" href="/"><img src="/icon.svg" width="30" height="30" alt="" />vita.mattfor.com</a>
+            <nav aria-label="Pages">
+                <ul>
+                    <li><a href="/">Overview</a></li>
+                    <li><a href="/set-up/" aria-current="page">Set-up</a></li>
+                    <li><a href="/command-line/">Command line</a></li>
+                    <li><a href="/ai-agents/">AI agents</a></li>
+                </ul>
+            </nav>
+            <div class="out">
+                <a href="https://mattfor.com/"
+                    ><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M9 55V11h13l10 17 10-17h13v44H43V33l-8 12h-6l-8-12v22z" /></svg><span>mattfor.com</span></a
+                >
+                <a href="https://github.com/MattFor/vita-desktop"
+                    ><svg class="solid" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                        /></svg
+                    ><span>GitHub</span></a
+                >
+                <a class="tip" href="https://ko-fi.com/mattfor"
+                    ><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 5.5H11.5V11.5L9 14H4L1.5 11.5ZM11.5 7H13L14.5 8.5V9.5L13 11H11.5M4.5 1V3.5M8.5 1V3.5" /></svg
+                    ><span>Ko-fi</span>
+                    <strong
+                        >Support Me!<svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><path d="M2 18H14L24 8V2M19 7L24 2L29 7" /></svg></strong
+                ></a>
+            </div>
+        </header>
+
+        <main id="main">
+            <h1>Set up the Vita</h1>
+            <p class="lead intro">Two plugins from other authors do the work. Vita Setup installs them.</p>
+            <div class="board">
+                <div class="spine run"><i></i></div>
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>Before the start</h2>
+                        <p class="lead">A modded console, and one or two plugins.</p>
+                    </div>
+                    <div class="column node">
+                        <div class="route">
+                            <i class="run"><i></i></i>
+                            <ul>
+                                <li>HENkaku or <span class="keep">h-encore</span>, and VitaShell. The guide: <a href="https://vita.hacks.guide/">vita.hacks.guide</a>.</li>
+                                <li>"Enable Unsafe Homebrew" in HENkaku Settings, so Vita Setup can write to <code>ur0:tai</code>.</li>
+                                <li>For the cable: a data cable. Some cables only charge.</li>
+                                <li>For <span class="keep">Wi-Fi</span>: one trusted network. VitaCompanion has no password and no encryption.</li>
+                            </ul>
+                            <div class="sheet">
+                                <table class="stack">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Plugin</th>
+                                            <th scope="col">Carries</th>
+                                            <th scope="col">Version</th>
+                                            <th scope="col">Needed for</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row"><a href="https://github.com/devnoname120/vitacompanion/releases/latest">VitaCompanion</a></th>
+                                            <td data-is="Carries">files, applications, buttons</td>
+                                            <td data-is="Version">1.13 or newer</td>
+                                            <td data-is="Needed for">Vita Desktop, Vita Driver and Vita MCP</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row"><a href="https://github.com/devnoname120/vitastream/releases/latest">vitastream</a></th>
+                                            <td data-is="Carries">picture and sound, over the cable</td>
+                                            <td data-is="Version">2.5 or newer</td>
+                                            <td data-is="Needed for">the picture in Vita Desktop</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>On the Vita</h2>
+                        <p class="lead">One QR code with Vita Setup, or five steps by hand.</p>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <div>
+                            <h3>With Vita Setup</h3>
+                            <p><a href="https://github.com/MattFor/vita-setup">Vita Setup</a> holds both plugins, backs up <code>config.txt</code> and checks every file before it writes.</p>
+                            <ol class="plain">
+                                <li>Open VitaShell and press Left + Circle.</li>
+                                <li>Scan the QR code and confirm. VitaShell warns that the app has full permissions.</li>
+                                <li>Start Vita Setup from the home screen.</li>
+                                <li>Choose files and buttons, or picture and sound too, and read what changes.</li>
+                                <li>Confirm the install, then restart the console.</li>
+                            </ol>
+                            <p>The cable is ready 15 seconds after each start.</p>
+                        </div>
+                        <div class="figure">
+                            <div class="sheet qr">
+                                <i class="edge"></i>
+                                <div class="qr-box">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 41 41"
+                                        width="328"
+                                        height="328"
+                                        shape-rendering="crispEdges"
+                                        role="img"
+                                        aria-label="QR code for vita-setup.vpk"
+                                    >
+                                        <rect width="41" height="41" fill="#ffffff" />
+                                        <path
+                                            fill="#000000"
+                                            d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h2v1h-2zM18 4h3v1h-3zM26 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM21 5h3v1h-3zM25 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM16 6h1v1h-1zM18 6h2v1h-2zM21 6h2v1h-2zM25 6h2v1h-2zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h4v1h-4zM20 7h1v1h-1zM22 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h4v1h-4zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h3v1h-3zM23 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM24 11h2v1h-2zM4 12h2v1h-2zM8 12h3v1h-3zM15 12h2v1h-2zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h4v1h-4zM31 12h1v1h-1zM33 12h4v1h-4zM5 13h3v1h-3zM12 13h1v1h-1zM15 13h6v1h-6zM26 13h2v1h-2zM29 13h1v1h-1zM31 13h1v1h-1zM34 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM13 14h3v1h-3zM18 14h2v1h-2zM25 14h1v1h-1zM27 14h2v1h-2zM31 14h1v1h-1zM34 14h2v1h-2zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM13 15h3v1h-3zM21 15h2v1h-2zM24 15h3v1h-3zM28 15h3v1h-3zM33 15h1v1h-1zM4 16h2v1h-2zM7 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM20 16h3v1h-3zM24 16h5v1h-5zM30 16h1v1h-1zM32 16h2v1h-2zM35 16h2v1h-2zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h2v1h-2zM15 17h1v1h-1zM18 17h5v1h-5zM27 17h1v1h-1zM29 17h1v1h-1zM4 18h1v1h-1zM9 18h4v1h-4zM14 18h6v1h-6zM22 18h1v1h-1zM24 18h4v1h-4zM29 18h3v1h-3zM33 18h3v1h-3zM4 19h4v1h-4zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM21 19h2v1h-2zM24 19h2v1h-2zM28 19h6v1h-6zM4 20h1v1h-1zM7 20h6v1h-6zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h3v1h-3zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM4 21h2v1h-2zM7 21h3v1h-3zM12 21h1v1h-1zM14 21h2v1h-2zM17 21h1v1h-1zM19 21h4v1h-4zM25 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM9 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM17 22h6v1h-6zM25 22h1v1h-1zM27 22h1v1h-1zM29 22h2v1h-2zM32 22h1v1h-1zM34 22h2v1h-2zM6 23h2v1h-2zM9 23h1v1h-1zM15 23h2v1h-2zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h3v1h-3zM32 23h2v1h-2zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM25 24h2v1h-2zM29 24h4v1h-4zM36 24h1v1h-1zM4 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h3v1h-3zM22 25h1v1h-1zM26 25h2v1h-2zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM7 26h1v1h-1zM9 26h2v1h-2zM13 26h1v1h-1zM15 26h2v1h-2zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h2v1h-2zM29 26h4v1h-4zM34 26h2v1h-2zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM21 27h5v1h-5zM27 27h5v1h-5zM4 28h2v1h-2zM7 28h2v1h-2zM10 28h4v1h-4zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h3v1h-3zM28 28h5v1h-5zM35 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h1v1h-1zM19 29h1v1h-1zM24 29h1v1h-1zM27 29h2v1h-2zM32 29h4v1h-4zM4 30h7v1h-7zM13 30h4v1h-4zM18 30h5v1h-5zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h3v1h-3zM20 32h2v1h-2zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h5v1h-5zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h3v1h-3zM17 33h4v1h-4zM22 33h1v1h-1zM26 33h3v1h-3zM30 33h1v1h-1zM32 33h1v1h-1zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM15 34h2v1h-2zM19 34h1v1h-1zM21 34h2v1h-2zM24 34h2v1h-2zM27 34h1v1h-1zM32 34h1v1h-1zM35 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h2v1h-2zM15 35h2v1h-2zM18 35h1v1h-1zM20 35h3v1h-3zM24 35h9v1h-9zM4 36h7v1h-7zM12 36h1v1h-1zM14 36h3v1h-3zM18 36h1v1h-1zM20 36h2v1h-2zM23 36h1v1h-1zM25 36h4v1h-4zM30 36h2v1h-2zM33 36h1v1h-1zM36 36h1v1h-1z"
+                                        />
+                                    </svg>
+                                </div>
+                                <p class="note">
+                                    PlayStation TV has no camera: download
+                                    <a class="keep" href="https://github.com/MattFor/vita-setup/releases/latest/download/vita-setup.vpk">vita-setup.vpk</a>, copy it to the console and open it in
+                                    VitaShell.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column node">
+                        <div class="route">
+                            <i class="run"><i></i></i>
+                            <h3>By hand</h3>
+                            <p>Five steps with VitaShell, without Vita Setup.</p>
+                            <ol class="steps">
+                                <li>
+                                    <h3>Download the plugins</h3>
+                                    <p>
+                                        From VitaCompanion: <code>vitacompanion.suprx</code> and <code>vitacompanion_kernel.skprx</code>. For the picture, from vitastream:
+                                        <code>vitastream.skprx</code>.
+                                    </p>
+                                </li>
+                                <li>
+                                    <h3>Copy them to the console</h3>
+                                    <p>First copy <code>ur0:tai/config.txt</code> to another folder: the copy is the way back. Then copy the plugins to <code>ur0:tai/</code>.</p>
+                                </li>
+                                <li>
+                                    <h3>Add them to the list of plugins</h3>
+                                    <p>Add these lines to <code>ur0:tai/config.txt</code>. Keep the other lines.</p>
+                                    <div class="sheet copy">
+                                        <pre>
+*KERNEL
+ur0:tai/vitacompanion_kernel.skprx
+ur0:tai/vitastream.skprx
+
+*main
+ur0:tai/vitacompanion.suprx</pre>
+                                    </div>
+                                    <p>If <code>ux0:tai/config.txt</code> exists, change that file instead. The console reads only that one.</p>
+                                    <p>Put a <code>#</code> before an older video plugin, such as <code>udcd_uvc.skprx</code>. Two must never load together.</p>
+                                    <p>For files and buttons only, leave out vitastream.</p>
+                                </li>
+                                <li>
+                                    <h3>Turn on the cable</h3>
+                                    <p>If <code>ur0:tai/vitastream.cfg</code> has <code>serial=off</code>, change it to <code>serial=on</code>. Else the picture loses the cable.</p>
+                                    <p>Then create the empty file <code>ur0:tai/vitacompanion_usb.txt</code>. <span class="keep">Wi-Fi</span> does not need it.</p>
+                                </li>
+                                <li>
+                                    <h3>Restart the console</h3>
+                                    <p>The cable is ready 15 seconds after each start.</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>On the computer</h2>
+                        <p class="lead">Only Linux needs a rule, for the cable.</p>
+                    </div>
+                    <div class="column node">
+                        <div class="route">
+                            <i class="run"><i></i></i>
+                            <h3>Linux</h3>
+                            <p>The installer of Vita Driver offers this rule. By hand, save it as <code>/etc/udev/rules.d/70-ps-vita.rules</code>:</p>
+                            <div class="sheet copy">
+                                <pre>ACTION!="remove", SUBSYSTEM=="tty", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="133[78]", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"</pre>
+                            </div>
+                            <p>Load the rule, then connect the console again:</p>
+                            <div class="sheet copy"><pre>sudo udevadm control --reload</pre></div>
+                            <h3>Windows and macOS</h3>
+                            <p>Allow the camera and the microphone: that is the console. The app opens no others.</p>
+                            <h3>Check the connection</h3>
+                            <p>In Vita Desktop, open <span class="keep">Set-up</span>. On the command line:</p>
+                            <div class="sheet">
+                                <pre class="commands">vita doctor<span class="gap">   </span><span class="say"># over the cable: checks each step, changes nothing
+</span>vita find<span class="gap">     </span><span class="say"># over <span class="keep">Wi-Fi</span>: lists the consoles that answer</span></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>What can go wrong</h2>
+                        <p class="lead">Hold L while the console starts: then it loads no plugin.</p>
+                    </div>
+                    <div class="column broad node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <table class="stack">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">What happens</th>
+                                        <th scope="col">What to do</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">The console starts without its plugins, or not to the end</th>
+                                        <td>
+                                            After a start with L held, put the old <code>config.txt</code> back. On the computer, <code>vita check-config config.txt</code> finds mistakes in the new
+                                            one.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita Desktop finds no console</th>
+                                        <td>Turn the console on. Try another cable.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">The console is in its normal USB mode</th>
+                                        <td>The plugins do not run. Check their lines in <code>config.txt</code>, then restart.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Picture and sound, but no files</th>
+                                        <td>Set <code>serial=on</code> in <code>ur0:tai/vitastream.cfg</code>. Check that <code>ur0:tai/vitacompanion_usb.txt</code> exists, then restart.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">File transfers fail, or parts of the home screen are missing</th>
+                                        <td>The memory of the home screen is full. VitaCompanion needs about 1.4 MiB: take other plugins out of <code>*main</code>, then restart.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Content Manager or the USB mode of VitaShell does not work</th>
+                                        <td>The plugins use the cable. The next chapter gives it back.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">The console does not go to sleep</th>
+                                        <td>VitaCompanion keeps it awake; the power button still works. Take the cable out first: with vitastream, sleep can fail with the cable in.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">No console answers on <span class="keep">Wi-Fi</span></th>
+                                        <td>Wake the console. Check that both devices are in one network that lets them see each other.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">In some games, a click on the picture selects something but does not open it</th>
+                                        <td>Tap on the console itself.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">With <code>Vita panel off</code>, the panel lights up again after about a minute</th>
+                                        <td>In a game played with keys and mouse only, untick the box and tick it again.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="note">More messages: <a href="https://github.com/MattFor/vita-desktop/blob/master/docs/usage.md#problems">documentation of Vita Desktop</a>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop last">
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>The way back</h2>
+                        <p class="lead">Undo from Vita Setup, or remove the files by hand.</p>
+                    </div>
+                    <div class="column">
+                        <div class="route">
+                            <i class="run"><i></i></i>
+                            <h3>With Vita Setup</h3>
+                            <p>Open Vita Setup and press SELECT to undo the install, then delete the app from the home screen.</p>
+                            <h3>By hand</h3>
+                            <ol class="plain">
+                                <li>Delete <code>ur0:tai/vitacompanion_usb.txt</code>.</li>
+                                <li>Take the plugin lines out of <code>ur0:tai/config.txt</code>, or copy the old file back.</li>
+                                <li>Restart the console. Then the plugin files in <code>ur0:tai/</code> can be deleted.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="parts">
+                <div class="fan" aria-hidden="true">
+                    <i class="run"><i></i></i><i class="run"><i></i></i><i class="run"><i></i></i><i class="run"><i></i></i>
+                </div>
+                <div class="groups">
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Programs</h2>
+                        <ul>
+                            <li><a href="https://github.com/MattFor/vita-desktop">Vita Desktop</a></li>
+                            <li><a href="https://github.com/MattFor/vita-driver">Vita Driver</a></li>
+                            <li><a href="https://github.com/MattFor/vita-mcp">Vita MCP</a></li>
+                            <li><a href="https://github.com/MattFor/vita-setup">Vita Setup</a></li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>MattFor</h2>
+                        <ul>
+                            <li><a href="https://mattfor.com/">mattfor.com</a></li>
+                            <li><a href="https://github.com/MattFor">GitHub</a></li>
+                            <li><a href="https://codeberg.org/MattFor">Codeberg</a></li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Ko-fi</h2>
+                        <ul>
+                            <li>
+                                Support my work through my <a href="https://ko-fi.com/mattfor"><span class="keep">Ko-fi</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Licences</h2>
+                        <ul>
+                            <li>Programs and site: <a href="https://github.com/MattFor/vita-desktop/blob/master/LICENSE">MIT</a></li>
+                            <li>Barlow Semi Condensed: <a href="/fonts/OFL.txt">SIL Open Font License</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="marks">
+                    PlayStation and PS Vita are trademarks of <a href="https://sonyinteractive.com/en/">Sony Interactive Entertainment Inc.</a> This project is not affiliated with or endorsed by Sony.
+                </p>
+            </div>
+            <svg class="end broad" viewBox="0 0 1080 296" aria-hidden="true">
+                <path class="slot" d="M62 248V295H1018V248Z" />
+                <g class="card">
+                    <path class="board" d="M8 204H84V252L94 262H663V230H677V262H986L996 252V204H1072" />
+                    <path class="line" d="M198 141H318M882 141H762M350 141H509M730 141H571" />
+                    <path class="lit" pathLength="1" d="M198 141H318" />
+                    <path class="lit" pathLength="1" d="M882 141H762" />
+                    <path class="lit" pathLength="1" d="M350 141H509" />
+                    <path class="lit" pathLength="1" d="M730 141H571" />
+                    <path class="line fan" d="M135 -12V118M945 -12V118M405 -12V2L393 14H172L160 26V103L198 141M675 -12V2L687 14H908L920 26V103L882 141" />
+                    <path class="lit fan" pathLength="1" d="M135 -12V118" />
+                    <path class="lit fan" pathLength="1" d="M945 -12V118" />
+                    <path class="lit fan" pathLength="1" d="M405 -12V2L393 14H172L160 26V103L198 141" />
+                    <path class="lit fan" pathLength="1" d="M675 -12V2L687 14H908L920 26V103L882 141" />
+                    <path class="line side" d="M10 100L51 141H198M1070 100L1029 141H882" />
+                    <path class="lit side" pathLength="1" d="M10 100L51 141H198" />
+                    <path class="lit side" pathLength="1" d="M1070 100L1029 141H882" />
+                    <path
+                        class="line"
+                        d="M230 141L250 161V216M850 141L830 161V216M270 141L290 161V216M810 141L790 161V216M370 141L390 161V216M710 141L690 161V216M410 141L430 161V216M670 141L650 161V216M518 166V182L490 210V216M562 166V182L590 210V216M530 166V216M550 166V216"
+                    />
+                    <path class="lit late" pathLength="1" d="M230 141L250 161V216" />
+                    <path class="lit late" pathLength="1" d="M850 141L830 161V216" />
+                    <path class="lit late" pathLength="1" d="M270 141L290 161V216" />
+                    <path class="lit late" pathLength="1" d="M810 141L790 161V216" />
+                    <path class="lit late" pathLength="1" d="M370 141L390 161V216" />
+                    <path class="lit late" pathLength="1" d="M710 141L690 161V216" />
+                    <path class="lit late" pathLength="1" d="M410 141L430 161V216" />
+                    <path class="lit late" pathLength="1" d="M670 141L650 161V216" />
+                    <path class="lit late" pathLength="1" d="M518 166V182L490 210V216" />
+                    <path class="lit late" pathLength="1" d="M562 166V182L590 210V216" />
+                    <path class="lit late" pathLength="1" d="M530 166V216" />
+                    <path class="lit late" pathLength="1" d="M550 166V216" />
+                    <path class="line fan" d="M135 118L110 143V216M945 118L970 143V216M135 118L150 133V216M945 118L930 133V216M150 133L190 173V216M930 133L890 173V216" />
+                    <path class="lit late fan" pathLength="1" d="M135 118L110 143V216" />
+                    <path class="lit late fan" pathLength="1" d="M945 118L970 143V216" />
+                    <path class="lit late fan" pathLength="1" d="M135 118L150 133V216" />
+                    <path class="lit late fan" pathLength="1" d="M945 118L930 133V216" />
+                    <path class="lit late fan" pathLength="1" d="M150 133L190 173V216" />
+                    <path class="lit late fan" pathLength="1" d="M930 133L890 173V216" />
+                    <path class="line side" d="M90 141L110 161V216M990 141L970 161V216M130 141L150 161V216M950 141L930 161V216M170 141L190 161V216M910 141L890 161V216" />
+                    <path class="lit late side" pathLength="1" d="M90 141L110 161V216" />
+                    <path class="lit late side" pathLength="1" d="M990 141L970 161V216" />
+                    <path class="lit late side" pathLength="1" d="M130 141L150 161V216" />
+                    <path class="lit late side" pathLength="1" d="M950 141L930 161V216" />
+                    <path class="lit late side" pathLength="1" d="M170 141L190 161V216" />
+                    <path class="lit late side" pathLength="1" d="M910 141L890 161V216" />
+                    <path
+                        class="part"
+                        d="M318 135H350V147H318ZM762 135H730V147H762ZM325 135V147M755 135V147M343 135V147M737 135V147M453 172H467V178H453ZM627 172H613V178H627ZM453 184H467V190H453ZM627 184H613V190H627ZM509 116H563L571 124V166H509Z"
+                    />
+                    <path
+                        class="v"
+                        fill-rule="evenodd"
+                        transform="translate(515.3 117.2) scale(0.193)"
+                        d="M48 91.7A32 32 0 1 1 80 91.7V121.4L128 169.4L176 121.4V91.7A32 32 0 1 1 208 91.7V134.6L128 214.6L48 134.6ZM64 52A12 12 0 1 0 64 76A12 12 0 1 0 64 52ZM192 52A12 12 0 1 0 192 76A12 12 0 1 0 192 52Z"
+                    />
+                    <circle class="hole" cx="30" cy="176" r="10" />
+                    <circle class="hole" cx="1050" cy="176" r="10" />
+                    <circle class="hole side" cx="1070" cy="96" r="6" />
+                    <text x="540" y="104">vita.mattfor.com</text>
+                    <path
+                        class="pin"
+                        d="M104 216h12v34h-12zM124 216h12v34h-12zM144 216h12v34h-12zM164 216h12v34h-12zM184 216h12v34h-12zM204 216h12v34h-12zM224 216h12v34h-12zM244 216h12v34h-12zM264 216h12v34h-12zM284 216h12v34h-12zM304 216h12v34h-12zM324 216h12v34h-12zM344 216h12v34h-12zM364 216h12v34h-12zM384 216h12v34h-12zM404 216h12v34h-12zM424 216h12v34h-12zM444 216h12v34h-12zM464 216h12v34h-12zM484 216h12v34h-12zM504 216h12v34h-12zM524 216h12v34h-12zM544 216h12v34h-12zM564 216h12v34h-12zM584 216h12v34h-12zM604 216h12v34h-12zM624 216h12v34h-12zM644 216h12v34h-12zM684 216h12v34h-12zM704 216h12v34h-12zM724 216h12v34h-12zM744 216h12v34h-12zM764 216h12v34h-12zM784 216h12v34h-12zM804 216h12v34h-12zM824 216h12v34h-12zM844 216h12v34h-12zM864 216h12v34h-12zM884 216h12v34h-12zM904 216h12v34h-12zM924 216h12v34h-12zM944 216h12v34h-12zM964 216h12v34h-12z"
+                    />
+                    <clipPath id="broad-pins">
+                        <path
+                            d="M104 216h12v34h-12zM124 216h12v34h-12zM144 216h12v34h-12zM164 216h12v34h-12zM184 216h12v34h-12zM204 216h12v34h-12zM224 216h12v34h-12zM244 216h12v34h-12zM264 216h12v34h-12zM284 216h12v34h-12zM304 216h12v34h-12zM324 216h12v34h-12zM344 216h12v34h-12zM364 216h12v34h-12zM384 216h12v34h-12zM404 216h12v34h-12zM424 216h12v34h-12zM444 216h12v34h-12zM464 216h12v34h-12zM484 216h12v34h-12zM504 216h12v34h-12zM524 216h12v34h-12zM544 216h12v34h-12zM564 216h12v34h-12zM584 216h12v34h-12zM604 216h12v34h-12zM624 216h12v34h-12zM644 216h12v34h-12zM684 216h12v34h-12zM704 216h12v34h-12zM724 216h12v34h-12zM744 216h12v34h-12zM764 216h12v34h-12zM784 216h12v34h-12zM804 216h12v34h-12zM824 216h12v34h-12zM844 216h12v34h-12zM864 216h12v34h-12zM884 216h12v34h-12zM904 216h12v34h-12zM924 216h12v34h-12zM944 216h12v34h-12zM964 216h12v34h-12z"
+                        />
+                    </clipPath>
+                    <g clip-path="url(#broad-pins)">
+                        <path class="lit pins" pathLength="1" stroke-width="34" d="M540 233H84" />
+                        <path class="lit pins" pathLength="1" stroke-width="34" d="M540 233H996" />
+                    </g>
+                </g>
+                <path class="slot front" d="M62 254H1018V295H62Z" />
+                <path class="slot" d="M76 265H1004" /></svg
+            ><svg class="end slim" viewBox="0 0 358 172" aria-hidden="true">
+                <path class="slot" d="M22 130V171H336V130Z" />
+                <g class="card">
+                    <path class="board" d="M3 94H35V130L43 138H222V118H236V138H315L323 130V94H355" />
+                    <path class="line" d="M6.5 0V18L40.5 52H86M351.5 0V18L317.5 52H272M110 52H156M248 52H202" />
+                    <path class="lit" pathLength="1" d="M6.5 0V18L40.5 52H86" />
+                    <path class="lit" pathLength="1" d="M351.5 0V18L317.5 52H272" />
+                    <path class="lit" pathLength="1" d="M110 52H156" />
+                    <path class="lit" pathLength="1" d="M248 52H202" />
+                    <path class="line" d="M49 52L69 72V104M309 52L289 72V104M129 52L149 72V104M229 52L209 72V104M169 71V104M189 71V104" />
+                    <path class="lit late" pathLength="1" d="M49 52L69 72V104" />
+                    <path class="lit late" pathLength="1" d="M309 52L289 72V104" />
+                    <path class="lit late" pathLength="1" d="M129 52L149 72V104" />
+                    <path class="lit late" pathLength="1" d="M229 52L209 72V104" />
+                    <path class="lit late" pathLength="1" d="M169 71V104" />
+                    <path class="lit late" pathLength="1" d="M189 71V104" />
+                    <path class="part" d="M86 47H110V57H86ZM272 47H248V57H272ZM92 47V57M266 47V57M104 47V57M254 47V57M156 33H194L202 41V71H156Z" />
+                    <path
+                        class="v"
+                        fill-rule="evenodd"
+                        transform="translate(163 36.6) scale(0.125)"
+                        d="M48 91.7A32 32 0 1 1 80 91.7V121.4L128 169.4L176 121.4V91.7A32 32 0 1 1 208 91.7V134.6L128 214.6L48 134.6ZM64 52A12 12 0 1 0 64 76A12 12 0 1 0 64 52ZM192 52A12 12 0 1 0 192 76A12 12 0 1 0 192 52Z"
+                    />
+                    <circle class="hole" cx="16" cy="78" r="7" />
+                    <circle class="hole" cx="342" cy="78" r="7" />
+                    <circle class="hole" cx="351.5" cy="6" r="5" />
+                    <text x="179" y="20">vita.mattfor.com</text>
+                    <path
+                        class="pin"
+                        d="M43 104h12v26h-12zM63 104h12v26h-12zM83 104h12v26h-12zM103 104h12v26h-12zM123 104h12v26h-12zM143 104h12v26h-12zM163 104h12v26h-12zM183 104h12v26h-12zM203 104h12v26h-12zM243 104h12v26h-12zM263 104h12v26h-12zM283 104h12v26h-12zM303 104h12v26h-12z"
+                    />
+                    <clipPath id="slim-pins">
+                        <path
+                            d="M43 104h12v26h-12zM63 104h12v26h-12zM83 104h12v26h-12zM103 104h12v26h-12zM123 104h12v26h-12zM143 104h12v26h-12zM163 104h12v26h-12zM183 104h12v26h-12zM203 104h12v26h-12zM243 104h12v26h-12zM263 104h12v26h-12zM283 104h12v26h-12zM303 104h12v26h-12z"
+                        />
+                    </clipPath>
+                    <g clip-path="url(#slim-pins)">
+                        <path class="lit pins" pathLength="1" stroke-width="26" d="M179 117H35" />
+                        <path class="lit pins" pathLength="1" stroke-width="26" d="M179 117H323" />
+                    </g>
+                </g>
+                <path class="slot front" d="M22 136H336V171H22Z" />
+                <path class="slot" d="M36 147H322" />
+            </svg>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,1673 @@
+/* The window of the app, at the sizes of src/app/look.rs, kit.rs, rail.rs and files/view.rs. */
+.win {
+    position: relative;
+    container: win / inline-size;
+    height: 720px;
+    font:
+        14px/1.4 system-ui,
+        sans-serif;
+    text-align: left;
+}
+
+.win:focus {
+    outline: none;
+}
+
+.win .still {
+    position: absolute;
+    inset: 0;
+}
+
+.win .still img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.win.live .still {
+    display: none;
+}
+
+.win :where(h3, h4, p, ul, pre) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.win :where(li) {
+    max-width: none;
+    margin: 0;
+}
+
+.win :where(button) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.win button:disabled {
+    cursor: default;
+}
+
+.win :focus-visible {
+    outline-offset: -2px;
+}
+
+.win .dim {
+    color: var(--dim);
+}
+
+.win .fault {
+    color: var(--fault);
+}
+
+.win .glyph {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.frame {
+    position: absolute;
+    inset: 0;
+    --rail: 176px;
+    /* The trace on the rail. */
+    --bus: 150px;
+    --step: calc(42px * var(--open, 0));
+}
+
+/* The rail. */
+.rail {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--rail);
+}
+
+.rail [role='tablist'] {
+    position: absolute;
+    inset: 12px auto auto 4px;
+    width: calc(var(--bus) + 3px);
+    display: grid;
+    gap: 6px;
+}
+
+.win [role='tab'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 30px 0 10px;
+    color: var(--dim);
+    font: 500 17px/1 var(--barlow);
+}
+
+.win [role='tab']:is(:hover, [aria-selected='true']) {
+    color: var(--silk);
+}
+
+.win [role='tab'][aria-selected='true'] {
+    font-weight: 600;
+}
+
+.win [role='tab'] time {
+    margin-left: auto;
+    color: var(--fault);
+    font-size: 15px;
+}
+
+.win [role='tab']::after,
+.flow::before,
+.flow::after,
+.checks li::before,
+.places button[aria-current]::before,
+.rows [aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border: 3.5px solid var(--edge);
+    border-radius: 50%;
+    background: var(--mask);
+}
+
+.win [role='tab']::after {
+    left: calc(var(--bus) - 9.5px);
+    top: 12.5px;
+}
+
+.win [role='tab']:hover::after {
+    border-color: var(--silk);
+}
+
+.win [role='tab'][aria-selected='true']::after {
+    border-color: var(--gold);
+}
+
+/* On the live part of the trace a section is a joint, not a ring. */
+.frame:not(.cut) [aria-selected='true'] ~ [role='tab']:not(:hover)::after {
+    left: calc(var(--bus) - 7.5px);
+    top: 14.5px;
+    width: 7px;
+    height: 7px;
+    border: 0;
+    background: var(--gold);
+}
+
+/* From the open section to the computer the trace is live. */
+.wire {
+    position: absolute;
+    left: calc(var(--bus) - 1px);
+    top: 30px;
+    bottom: 90px;
+    width: 2px;
+    background: var(--edge);
+    overflow: hidden;
+}
+
+.wire i {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    transform: translateY(var(--step));
+    transition: transform 250ms var(--ease);
+}
+
+.cut .wire i {
+    opacity: 0;
+}
+
+.branch {
+    position: absolute;
+    left: calc(var(--bus) - 1px);
+    top: 29px;
+    width: 27px;
+    height: 30px;
+    background: var(--gold);
+    clip-path: polygon(
+        1.7px 0.3px,
+        19.4px 18px,
+        23px 18px,
+        23px 8px,
+        27px 8px,
+        27px 30px,
+        23px 30px,
+        23px 20px,
+        18.6px 20px,
+        0.3px 1.7px
+    );
+    transform: translateY(var(--step));
+    transition: transform 250ms var(--ease);
+}
+
+.link {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--bus);
+    z-index: 1;
+    height: 104px;
+    padding: 4px 14px 0 0;
+    color: var(--dim);
+    font: 500 15px/20px var(--barlow);
+    text-align: right;
+}
+
+.link > :is(span, b) {
+    display: block;
+    height: 36px;
+    font-weight: 500;
+}
+
+.link b {
+    color: var(--silk);
+}
+
+.link.open b {
+    color: var(--dim);
+}
+
+.flow {
+    position: relative;
+    background: var(--edge);
+}
+
+.flow::before {
+    z-index: 1;
+}
+
+.flow i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    transform-origin: 0 0;
+}
+
+.link .flow {
+    position: absolute;
+    left: calc(100% - 1px);
+    top: 14px;
+    width: 2px;
+    height: 72px;
+}
+
+.link .flow::before,
+.link .flow::after {
+    left: -4.5px;
+    top: -5.5px;
+    border-color: var(--gold);
+}
+
+.link .flow::after {
+    top: auto;
+    bottom: -5.5px;
+}
+
+.link:not(.full) .flow::after,
+.link.open .flow::before {
+    border-color: var(--edge);
+}
+
+.link.open .flow {
+    background: linear-gradient(var(--edge) 36%, transparent 36% 64%, var(--edge) 64%);
+}
+
+/* The leaf of a section. */
+.leaf {
+    --cut: 14px;
+    position: absolute;
+    inset: 8px 8px 48px var(--rail);
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: var(--deep);
+    --rim: var(--line);
+}
+
+.leaf:focus,
+.log:focus {
+    outline: none;
+}
+
+/* The cut corner, as at the sheets of the page. */
+.leaf::after,
+.asked-for::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -1px;
+    right: -1px;
+    width: var(--cut);
+    height: var(--cut);
+    background: linear-gradient(
+        45deg,
+        transparent calc(50% - 1px),
+        var(--rim) calc(50% - 0.4px),
+        var(--rim) calc(50% + 0.4px),
+        var(--mask) calc(50% + 1px)
+    );
+    pointer-events: none;
+}
+
+.away > :not(.head, .empty:last-child),
+.leaf:not(.away) > .empty,
+.away .bar .key {
+    display: none;
+}
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 44px;
+    margin: 0 1px;
+    padding: 8px 18px 8px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.win h3 {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+}
+
+.win .bar .gap {
+    display: block;
+    width: 4px;
+}
+
+.win .key {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--edge);
+    background: var(--raised);
+    font: 500 15px/1 var(--barlow);
+    white-space: nowrap;
+}
+
+.win .key.tool {
+    padding: 0 5px;
+}
+
+.win .key small,
+.menu small {
+    color: var(--dim);
+    font-size: inherit;
+}
+
+.win .key.gold {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--on-gold);
+}
+
+.win .key.danger {
+    border-color: var(--fault);
+    background: var(--deep);
+    color: var(--fault);
+}
+
+.win .key[aria-pressed='true'] {
+    border-color: var(--gold);
+    background: var(--deep);
+    color: var(--gold);
+}
+
+.win .key:disabled {
+    border-color: var(--line);
+    background: none;
+    color: var(--silk);
+}
+
+.win .key:disabled > * {
+    opacity: 0.7;
+}
+
+.win input:not([type='checkbox'], [type='radio']) {
+    min-width: 0;
+    height: 28px;
+    padding: 0 7px;
+    border: 1px solid var(--edge);
+    border-radius: 0;
+    background: var(--deep);
+    color: var(--silk);
+    font: inherit;
+}
+
+.win input::placeholder {
+    color: var(--dim);
+    opacity: 1;
+}
+
+.win input[aria-invalid] {
+    border-color: var(--fault);
+}
+
+.win :is([type='checkbox'], [type='radio']) {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--gold);
+}
+
+/* Until the window has the focus, the wheel and a finger scroll the page. */
+.list,
+.preview,
+.text,
+.places {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+    scrollbar-gutter: stable;
+}
+
+.win:not(:focus-within) :is(.list, .preview, .text, .places) {
+    overflow: hidden;
+}
+
+/* Files. */
+.way {
+    display: flex;
+    gap: 4px;
+    margin: 0 1px;
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.win .steps {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.path {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    height: 28px;
+    border: 1px solid var(--edge);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.path button {
+    flex: none;
+    padding: 0 7px;
+    color: var(--dim);
+}
+
+.path button:is(:hover, [aria-current]) {
+    color: var(--silk);
+}
+
+.path button + button:not(.rest) {
+    position: relative;
+}
+
+.path button + button:not(.rest)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 1px;
+    height: 10px;
+    background: var(--edge);
+    transform: rotate(30deg);
+}
+
+.path .rest {
+    flex: 1;
+    cursor: text;
+}
+
+.win .path input {
+    flex: 1;
+    height: auto;
+    border: 0;
+}
+
+.way > input {
+    width: 150px;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    margin: 0 1px;
+}
+
+.places {
+    flex: none;
+    width: 164px;
+    padding-top: 6px;
+    border-right: 1px solid var(--line);
+    scrollbar-gutter: auto;
+}
+
+.places button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 30px;
+    padding-left: 26px;
+    font: 500 15px/1 var(--barlow);
+}
+
+.places button.drive {
+    margin-top: 12px;
+}
+
+.places button.drive + .drive {
+    margin-top: 0;
+}
+
+.places .glyph {
+    color: var(--dim);
+}
+
+.places button:is(:hover, [aria-current]) {
+    background: var(--raised);
+}
+
+.places button:is(:hover, [aria-current]) .glyph {
+    color: var(--silk);
+}
+
+.places button[aria-current]::before,
+.rows [aria-selected='true']::before {
+    left: 6px;
+    top: calc(50% - 5.5px);
+    border-color: var(--gold);
+    background: var(--raised);
+}
+
+.entries {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    container: entries / inline-size;
+}
+
+.list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    outline-offset: -2px;
+}
+
+.list[aria-activedescendant] {
+    outline: none;
+}
+
+.heads {
+    display: flex;
+    gap: 12px;
+    height: 28px;
+    padding: 0 18px 0 24px;
+    border-bottom: 1px solid var(--line);
+    font: 500 14px/28px var(--barlow);
+}
+
+.heads[hidden] {
+    display: none;
+}
+
+.heads button {
+    position: relative;
+    color: var(--dim);
+}
+
+.heads button:is(:hover, [data-sorted]) {
+    color: var(--silk);
+}
+
+.heads .size {
+    text-align: right;
+}
+
+.heads [data-sorted]::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 0 1px 7px;
+    border: solid currentColor;
+    border-width: 1.5px 0 0 1.5px;
+    transform: rotate(45deg);
+}
+
+.heads [data-sorted='down']::after {
+    margin-bottom: 4px;
+    transform: rotate(225deg);
+}
+
+.rows [role='option'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 30px;
+    padding: 0 10px 0 24px;
+    cursor: default;
+}
+
+.rows [role='option']:hover {
+    background: var(--raised);
+}
+
+.rows [aria-selected='true'] {
+    background: var(--raised);
+}
+
+.list:focus .at,
+.apps:focus [aria-selected='true'] {
+    outline: 1px solid var(--gold);
+    outline-offset: -1px;
+}
+
+.rows .thumb {
+    display: grid;
+    width: 16px;
+    margin-right: -4px;
+    color: var(--dim);
+}
+
+.rows .thumb img {
+    width: 16px;
+    height: 16px;
+    object-fit: cover;
+}
+
+.rows :is(.name, .title),
+.rows [role='option'] > input {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rows .name:has(+ .title) {
+    flex: none;
+    min-width: 82px;
+    color: var(--dim);
+}
+
+.lock {
+    display: grid;
+    color: var(--dim);
+}
+
+.size {
+    display: none;
+    flex: none;
+    width: 72px;
+}
+
+.sized .size {
+    display: block;
+}
+
+.kind {
+    flex: none;
+    width: 92px;
+}
+
+.rows :is(.size, .kind) {
+    color: var(--dim);
+}
+
+.rows .size {
+    text-align: right;
+}
+
+.heads .name {
+    flex: 1;
+}
+
+@container entries (max-width: 420px) {
+    .kind {
+        display: none;
+    }
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    align-content: start;
+    justify-items: center;
+    padding: 4px 8px;
+}
+
+.tiles [role='option'] {
+    --cut: 10px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 130px;
+    height: 162px;
+    margin: 3px 0;
+    padding: 9px;
+    text-align: center;
+    cursor: default;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.tiles [role='option']:is(:hover, [aria-selected='true'])::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--raised);
+    clip-path: inherit;
+}
+
+.tiles [role='option']:hover {
+    background: var(--edge);
+}
+
+.tiles [role='option'][aria-selected='true'] {
+    background: var(--gold);
+}
+
+.tiles [role='option'][aria-selected='true']::before {
+    inset: 2px;
+}
+
+.tiles:focus :is(.at, [aria-selected='true']) {
+    outline: none;
+}
+
+.tiles:focus .at:not([aria-selected='true']) {
+    outline: 1px dashed var(--gold);
+    outline-offset: -2px;
+}
+
+.tiles .thumb {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 96px;
+    margin-bottom: 6px;
+    color: var(--dim);
+}
+
+.tiles .thumb img {
+    max-width: 112px;
+    max-height: 96px;
+}
+
+.tiles .thumb .glyph {
+    width: 48px;
+    height: 48px;
+    stroke-width: 0.9;
+}
+
+.tiles .name {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.tiles .title {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--dim);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tiles input {
+    width: 100%;
+}
+
+.tiles .lock {
+    position: absolute;
+    right: 10px;
+    top: 84px;
+}
+
+.tiles :is(.size, .kind, .version) {
+    display: none;
+}
+
+.win .thumb img,
+.preview img {
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+.none {
+    position: absolute;
+    inset: 28px 0 0;
+    pointer-events: none;
+}
+
+.none:empty {
+    display: none;
+}
+
+.none button {
+    pointer-events: auto;
+}
+
+.empty {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    width: min(440px, 100% - 28px);
+    margin: 0 auto;
+    padding-top: 90px;
+}
+
+.empty .glyph {
+    width: 40px;
+    height: 40px;
+    color: var(--edge);
+    stroke-width: 1;
+}
+
+.empty strong {
+    font: 600 18px/1.3 var(--barlow);
+}
+
+.preview {
+    flex: none;
+    display: none;
+    width: 236px;
+    padding: 10px 12px;
+    border-left: 1px solid var(--line);
+    scrollbar-gutter: auto;
+}
+
+.previews .preview {
+    display: block;
+}
+
+.preview > img {
+    width: 212px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.preview > .glyph {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 8px 8px 16px;
+    color: var(--dim);
+    stroke-width: 1;
+}
+
+.preview strong {
+    display: block;
+    font: 600 17px/1.3 var(--barlow);
+    overflow-wrap: anywhere;
+}
+
+.preview p {
+    margin-top: 3px;
+}
+
+.preview .key {
+    margin: 8px 6px 0 0;
+}
+
+.preview pre {
+    margin-top: 12px;
+    color: var(--silk);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.status {
+    height: 28px;
+    margin: 0 1px;
+    padding: 0 14px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 27px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Apps. */
+.apps.rows [role='option'] {
+    height: 56px;
+}
+
+.apps.rows .thumb {
+    width: 48px;
+    margin-right: 0;
+}
+
+.apps.rows .thumb img {
+    width: 48px;
+    height: 48px;
+}
+
+.apps .id {
+    color: var(--dim);
+    font-size: 13px;
+}
+
+.apps .version {
+    width: 60px;
+    color: var(--dim);
+}
+
+/* Transfers and Set-up. */
+.text {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0 1px;
+    padding: 10px 14px 16px;
+}
+
+.text > p {
+    max-width: 660px;
+}
+
+.target {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.target label {
+    flex: 0 1 460px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 15px/1 var(--barlow);
+}
+
+.target input {
+    flex: 1;
+}
+
+.transfers li:not(.none) {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.transfers .none {
+    position: static;
+}
+
+.transfers .glyph {
+    margin: 4px 0 0 6px;
+    color: var(--dim);
+}
+
+.transfers .empty .glyph {
+    margin: 0;
+}
+
+.about {
+    flex: 1;
+    min-width: 0;
+    padding-top: 3px;
+    overflow-wrap: anywhere;
+}
+
+.about strong {
+    font-weight: 600;
+}
+
+.about .flow {
+    width: min(408px, 100% - 12px);
+    height: 2px;
+    margin: 9px 6px 8px;
+}
+
+.about .flow::before,
+.about .flow::after {
+    left: -5.5px;
+    top: -4.5px;
+    border-color: var(--gold);
+    background: var(--deep);
+}
+
+.about .flow::after {
+    left: auto;
+    right: -5.5px;
+}
+
+.about .flow:not(.full)::after {
+    border-color: var(--edge);
+}
+
+.win h4 {
+    margin: 18px 0 6px;
+    font: 600 17px/1.3 var(--barlow);
+}
+
+.win .text > h4:first-child {
+    margin-top: 2px;
+}
+
+.text > p + p,
+.text > p + .bar,
+.text > pre + .bar {
+    margin-top: 6px;
+}
+
+.text > pre {
+    max-width: 660px;
+    margin-top: 8px;
+    padding: 10px;
+    background: var(--mask);
+    color: var(--silk);
+    font-size: 13px;
+}
+
+.checks li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 216px 96px minmax(0, 1fr);
+    padding: 3px 0 3px 24px;
+}
+
+.checks li::before {
+    left: 0.5px;
+    top: 7px;
+    z-index: 1;
+    background: var(--deep);
+}
+
+.checks li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 12px;
+    width: 2px;
+    height: 100%;
+    background: var(--edge);
+}
+
+.checks .good::before {
+    border-color: var(--gold);
+}
+
+.checks .good:has(+ .good)::after {
+    background: var(--gold);
+}
+
+.checks .bad::before {
+    border-color: var(--silk);
+}
+
+/* Screen. */
+.picture {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    margin: 10px 14px 4px;
+    container: picture / size;
+}
+
+.picture canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+/* Gold while the keys go to the console. */
+.picture :is(canvas:focus, .hears canvas) {
+    outline: 2px solid var(--gold);
+}
+
+.picture canvas:fullscreen {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    outline: none;
+}
+
+.pauses,
+.help {
+    position: absolute;
+    background: var(--deep);
+    pointer-events: none;
+}
+
+.win .pauses {
+    padding: 6px 18px;
+    font: 600 20px/1.3 var(--barlow);
+}
+
+.win .help {
+    display: grid;
+    gap: 1px 0;
+    padding: 12px 18px;
+}
+
+.win .help[hidden] {
+    display: none;
+}
+
+.help li {
+    display: grid;
+    grid-template-columns: 60px 100px auto;
+}
+
+.help span {
+    color: var(--dim);
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 4px 14px 10px;
+}
+
+/* A rule about keys, where there are no keys. */
+@media (hover: none) {
+    .tools p {
+        display: none;
+    }
+}
+
+.tools label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 15px/1 var(--barlow);
+}
+
+/* The buttons as line art. The first drawing is the whole console, the second one has less room. */
+.console {
+    position: relative;
+    user-select: none;
+}
+
+.picture .console {
+    width: min(100cqw, 100cqh * 796 / 366);
+    aspect-ratio: 796 / 366;
+}
+
+.console svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 1.5;
+}
+
+.console svg ~ svg {
+    display: none;
+}
+
+.console .body {
+    fill: var(--mask);
+    stroke-width: 2.5;
+}
+
+.console :is(.dish, .holes) {
+    stroke: var(--line);
+}
+
+.console .dish {
+    fill: var(--deep);
+}
+
+.console .glass-edge {
+    fill: var(--deep);
+}
+
+.console .shape {
+    fill: var(--raised);
+    transition: fill 200ms var(--ease);
+}
+
+.console .line {
+    opacity: 0.7;
+}
+
+.console .lit {
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.console .sign {
+    stroke: var(--silk);
+}
+
+.console .knob {
+    fill: var(--raised);
+}
+
+.console [data-of^='stick'] .shape {
+    fill: var(--mask);
+}
+
+.console text {
+    fill: var(--silk);
+    stroke: none;
+    font: 600 11.5px var(--barlow);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.console .key-name {
+    fill: var(--dim);
+    font-weight: 500;
+}
+
+.console [data-of].near :is(.shape, .knob) {
+    fill: var(--line);
+}
+
+.console [data-of].held .shape {
+    fill: var(--gold);
+    transition: none;
+}
+
+.console .held .lit {
+    stroke-dashoffset: 0;
+}
+
+.console .held .sign {
+    stroke: var(--on-gold);
+}
+
+.console .held text {
+    fill: var(--on-gold);
+}
+
+/* These have their keys beside them, and the sticks have them on the knob. */
+.console
+    .held:is(
+        [data-of='select'],
+        [data-of='start'],
+        [data-of='triangle'],
+        [data-of='circle'],
+        [data-of='cross'],
+        [data-of='square']
+    )
+    .key-name {
+    fill: var(--gold);
+}
+
+.console .held .knob .key-name {
+    fill: var(--silk);
+}
+
+.console button {
+    position: absolute;
+    left: var(--x0);
+    top: var(--y0);
+    display: var(--d0, block);
+    width: var(--w0);
+    height: var(--h0);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.glass {
+    position: absolute;
+    left: calc(158% / 7.96);
+    top: calc(32% / 3.66);
+    display: grid;
+    place-items: center;
+    width: calc(480% / 7.96);
+    height: calc(272% / 3.66);
+}
+
+.glass canvas {
+    grid-area: 1 / 1;
+}
+
+.glass .pauses {
+    position: static;
+    grid-area: 1 / 1;
+    z-index: 1;
+}
+
+@container picture (max-width: 700px) {
+    .picture .console {
+        width: min(100cqw, 100cqh * 300 / 384);
+        aspect-ratio: 300 / 384;
+    }
+
+    .console svg {
+        display: none;
+    }
+
+    .console svg ~ svg {
+        display: block;
+    }
+
+    .console button {
+        left: var(--x1);
+        top: var(--y1);
+        display: var(--d1, block);
+        width: var(--w1);
+        height: var(--h1);
+    }
+
+    .glass {
+        left: calc(4% / 3);
+        top: 0;
+        width: calc(292% / 3);
+        height: calc(165% / 3.84);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .console .lit {
+        transition: stroke-dashoffset 120ms linear;
+    }
+
+    .console .knob {
+        transition: transform 100ms var(--ease);
+    }
+}
+
+/* Below the leaf: what the app says. */
+.foot {
+    position: absolute;
+    inset: auto 8px 0 calc(var(--rail) + 2px);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.foot p {
+    flex: 1;
+    display: -webkit-box;
+    max-height: 40px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* A question covers the window with a hatch, as in the app. */
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: repeating-linear-gradient(135deg, var(--mask) 0 3.9px, transparent 3.9px 4.95px);
+}
+
+.cover.gone {
+    opacity: 0;
+    transition: opacity 150ms var(--ease);
+    pointer-events: none;
+}
+
+.asked-for {
+    --cut: 14px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(476px, 100%);
+    max-height: 100%;
+    min-height: 0;
+    padding: 18px;
+    border: 1px solid var(--edge);
+    background: var(--deep);
+    --rim: var(--edge);
+    /* Behind it is a pattern, so the corner is really cut. The clip is far from the other borders. */
+    clip-path: polygon(
+        -9px -9px,
+        calc(100% - var(--cut) - 8px) -9px,
+        calc(100% + 9px) calc(var(--cut) + 8px),
+        calc(100% + 9px) calc(100% + 9px),
+        -9px calc(100% + 9px)
+    );
+}
+
+.asked {
+    min-height: 0;
+    overflow: auto;
+}
+
+.win .asked h4 {
+    margin: 0 14px 6px 0;
+    font-size: 18px;
+}
+
+.asked p {
+    margin-top: 6px;
+}
+
+.asked :is(img, pre) {
+    margin-top: 12px;
+}
+
+.asked pre {
+    color: var(--silk);
+}
+
+.asked img {
+    width: 100%;
+    height: auto;
+}
+
+.answers {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.answers .key:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.offers {
+    display: grid;
+    margin-top: 10px;
+}
+
+.offers label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-top: 1px solid var(--line);
+}
+
+.offers span {
+    flex: 1;
+}
+
+.offers small {
+    color: var(--dim);
+    font-size: 13px;
+}
+
+.menu {
+    position: absolute;
+    z-index: 2;
+    width: 230px;
+    padding: 6px;
+    border: 1px solid var(--edge);
+    background: var(--deep);
+}
+
+.menu button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px 10px;
+    font: 500 15px/1.3 var(--barlow);
+}
+
+.menu button:is(:hover, :focus):enabled {
+    outline: none;
+    background: var(--line);
+}
+
+.menu button:is(:hover, :focus):enabled small {
+    color: var(--silk);
+}
+
+.menu button.danger:enabled span {
+    color: var(--fault);
+}
+
+.menu button.danger:is(:hover, :focus):enabled {
+    background: var(--raised);
+}
+
+.menu button:disabled {
+    opacity: 0.7;
+}
+
+.menu hr {
+    margin: 4px;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.win .key.search {
+    display: none;
+}
+
+/* Smaller windows, as the app does it: no preview, then only the glyphs of the rail, then no places. */
+@container win (max-width: 900px) {
+    .previews .preview,
+    .bar > [data-key='Preview'] {
+        display: none;
+    }
+}
+
+@container win (max-width: 760px) {
+    .frame {
+        --rail: 48px;
+        --bus: 37px;
+    }
+
+    .win [role='tab'] {
+        padding: 0 0 0 5px;
+    }
+
+    .win [role='tab'] :is(span, time),
+    .link > :is(span, b) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .branch {
+        left: 37px;
+        top: 19px;
+        width: 11px;
+        height: 22px;
+        clip-path: polygon(0 10px, 7px 10px, 7px 0, 11px 0, 11px 22px, 7px 22px, 7px 12px, 0 12px);
+    }
+
+    .bar > .key:is(:nth-child(1), :nth-child(2)):has(.glyph) {
+        padding: 0 5px;
+        font-size: 0;
+    }
+}
+
+@container win (max-width: 640px) {
+    .places,
+    .bar .roomy {
+        display: none;
+    }
+
+    .searches .path,
+    .way:not(.searches) > input {
+        display: none;
+    }
+
+    .path button {
+        padding: 0 5px;
+        font-size: 14px;
+    }
+
+    .path .rest {
+        padding: 0;
+    }
+
+    .searches .steps {
+        flex: none;
+    }
+
+    .searches > input {
+        flex: 1;
+    }
+
+    .win .key.search {
+        display: inline-flex;
+    }
+
+    .checks li {
+        grid-template-columns: minmax(0, 1fr) 84px;
+    }
+
+    .checks li p {
+        grid-column: 1 / -1;
+    }
+
+    .head {
+        gap: 6px 12px;
+    }
+
+    /* A smaller text would make a phone enlarge the page. */
+    .win input {
+        font-size: 16px !important;
+    }
+}
+
+@media (scripting: enabled) and (max-width: 860px) {
+    .win {
+        height: 600px;
+    }
+}
+
+@media (scripting: none) {
+    .win {
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+}
+
+@media (scripting: none) and (max-width: 620px) {
+    .win {
+        aspect-ratio: 6 / 7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wire i,
+    .branch {
+        transition: none;
+    }
+}

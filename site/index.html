@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1ef" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c2226" />
+        <meta name="darkreader-lock" />
+        <title>Control a PS Vita from a computer: Vita Desktop, Vita Driver, Vita MCP</title>
+        <meta
+            name="description"
+            content="Open source programs for a modded PS Vita: a desktop app with its screen, sound, controls and files, a drive with a command line, and a server for AI agents."
+        />
+        <link rel="canonical" href="https://vita.mattfor.com/" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preload" href="/fonts/barlow-semi-condensed-semibold.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/barlow-semi-condensed-medium.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/site.css" />
+        <link rel="stylesheet" href="/window/window.css" />
+        <script src="/site.js" type="module"></script>
+        <link rel="modulepreload" href="/window/window.js" />
+        <link rel="modulepreload" href="/window/kit.js" />
+        <link rel="modulepreload" href="/window/files.js" />
+        <link rel="modulepreload" href="/window/sections.js" />
+        <link rel="modulepreload" href="/window/screen.js" />
+        <link rel="modulepreload" href="/window/pad.js" />
+        <link rel="modulepreload" href="/window/pictures.js" />
+        <link rel="modulepreload" href="/window/vita.js" />
+        <link rel="modulepreload" href="/window/words.js" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://vita.mattfor.com/" />
+        <meta property="og:title" content="Control a PS Vita from a computer" />
+        <meta property="og:description" content="A desktop app, a drive with a command line, and a server for AI agents, for a modded console. Free and open source." />
+        <meta property="og:image" content="https://vita.mattfor.com/preview-3.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The file explorer of Vita Desktop with the pictures of a simulated console" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <a class="skip" href="#main">To the content</a>
+        <header class="top">
+            <a class="mark" href="/"><img src="/icon.svg" width="30" height="30" alt="" />vita.mattfor.com</a>
+            <nav aria-label="Pages">
+                <ul>
+                    <li><a href="/" aria-current="page">Overview</a></li>
+                    <li><a href="/set-up/">Set-up</a></li>
+                    <li><a href="/command-line/">Command line</a></li>
+                    <li><a href="/ai-agents/">AI agents</a></li>
+                </ul>
+            </nav>
+            <div class="out">
+                <a href="https://mattfor.com/"
+                    ><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M9 55V11h13l10 17 10-17h13v44H43V33l-8 12h-6l-8-12v22z" /></svg><span>mattfor.com</span></a
+                >
+                <a href="https://github.com/MattFor/vita-desktop"
+                    ><svg class="solid" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                        /></svg
+                    ><span>GitHub</span></a
+                >
+                <a class="tip" href="https://ko-fi.com/mattfor"
+                    ><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 5.5H11.5V11.5L9 14H4L1.5 11.5ZM11.5 7H13L14.5 8.5V9.5L13 11H11.5M4.5 1V3.5M8.5 1V3.5" /></svg
+                    ><span>Ko-fi</span>
+                    <strong
+                        >Support Me!<svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><path d="M2 18H14L24 8V2M19 7L24 2L29 7" /></svg></strong
+                ></a>
+            </div>
+        </header>
+
+        <main id="main">
+            <h1>Control a PS Vita from a computer</h1>
+            <div class="board">
+                <div class="spine run"><i></i></div>
+
+                <div class="pair">
+                    <i class="pad"></i>
+                    <p class="lead">Three free programs for a modded console: a desktop app, a drive with a command line, and a server for AI agents.</p>
+                    <div>
+                        <p>Vita Desktop 1.0.0 is out for Linux, Windows and macOS.</p>
+                        <p class="act">
+                            <a class="key-like next" href="https://github.com/MattFor/vita-desktop/releases/latest">Download 1.0.0</a>
+                            <a class="key-like" href="/set-up/">Set up the Vita</a>
+                            <a class="key-like" href="https://github.com/MattFor/vita-desktop">Source on GitHub</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="wide full app node">
+                    <i class="contact"></i>
+                    <div class="case">
+                        <div class="win" id="window" tabindex="-1" role="group" aria-label="Vita Desktop with a simulated console">
+                            <div class="still">
+                                <picture>
+                                    <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="/media/narrow-dark.webp" width="960" height="1120" />
+                                    <source media="(max-width: 620px)" srcset="/media/narrow-light.webp" width="960" height="1120" />
+                                    <source media="(prefers-color-scheme: dark)" srcset="/media/story-dark.webp" width="1800" height="1200" />
+                                    <img
+                                        src="/media/story-light.webp"
+                                        width="1800"
+                                        height="1200"
+                                        fetchpriority="high"
+                                        alt="Vita Desktop: the sections Screen, Files, Apps, Transfers and Set-up at the left, screenshots of a console as tiles in the middle, a preview at the right"
+                                    />
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pair under">
+                    <p>A working copy of Vita Desktop. The console and its files are invented.</p>
+                    <div><button class="key-like" id="reset" type="button" hidden>Reset the window</button></div>
+                </div>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>Vita Desktop</h2>
+                        <p class="lead">The console in a window, on Linux, Windows and macOS.</p>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <div>
+                            <h3>Screen, sound and controls</h3>
+                            <p>Up to 60 pictures a second. F2 takes a photo, F3 records a video, F4 starts FPS mode with mouse look. Keyboard, mouse and gamepad control the console.</p>
+                            <p><button class="key-like" type="button" data-section="screen" hidden>Show the screen</button></p>
+                        </div>
+                        <div class="figure">
+                            <div class="sheet">
+                                <i class="edge"></i>
+                                <table class="keys">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">On the Vita</th>
+                                            <th scope="col">On the keyboard</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Directional buttons</td>
+                                            <td>arrow keys or W, A, S, D</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cross</td>
+                                            <td>X or the space bar</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Circle, square, triangle</td>
+                                            <td>C, Z, V</td>
+                                        </tr>
+                                        <tr>
+                                            <td>L and R</td>
+                                            <td>Q and E</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Start, select, PS</td>
+                                            <td>Enter, Backspace, P</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Left and right stick</td>
+                                            <td>TFGH and IJKL</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pair node turned">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <div>
+                            <h3>Files and applications</h3>
+                            <p>Copies files and folders both ways. Shows previews, and the names of applications. Asks before it replaces or deletes a file.</p>
+                            <p><button class="key-like" type="button" data-section="files" hidden>Show the files</button></p>
+                        </div>
+                        <div class="figure">
+                            <div class="sheet">
+                                <i class="edge"></i>
+                                <picture>
+                                    <source media="(prefers-color-scheme: dark)" srcset="/media/applications-dark.webp" />
+                                    <img
+                                        src="/media/applications-light.webp"
+                                        width="1428"
+                                        height="786"
+                                        loading="lazy"
+                                        alt="The section Apps with nine applications as tiles, and the buttons Launch, Quit, Remove and Install package"
+                                    />
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <div>
+                            <h3>Packages</h3>
+                            <p>Shows what a package can do before the installation. Refuses packages that can brick the console.</p>
+                            <p><button class="key-like" type="button" data-section="apps" hidden>Show the applications</button></p>
+                        </div>
+                        <div class="figure">
+                            <div class="sheet">
+                                <i class="edge"></i>
+                                <picture>
+                                    <source media="(prefers-color-scheme: dark)" srcset="/media/question-dark.webp" />
+                                    <img
+                                        src="/media/question-light.webp"
+                                        width="948"
+                                        height="275"
+                                        loading="lazy"
+                                        alt="Install Harbour? DEMO00001 is installed already, version 01.02. This package, version 01.10, replaces it. If it runs, it is ended first. Cancel, Replace."
+                                    />
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pair node turned">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <div>
+                            <h3>Checks</h3>
+                            <p>Checks the cable, the plugins, the picture and the sound. Shows the next step for each problem.</p>
+                            <p><a href="https://github.com/MattFor/vita-desktop/blob/master/docs/usage.md">Every key and every message</a></p>
+                            <p><button class="key-like" type="button" data-section="setup" hidden>Show the checks</button></p>
+                        </div>
+                        <div class="figure">
+                            <div class="sheet">
+                                <i class="edge"></i>
+                                <picture>
+                                    <source media="(prefers-color-scheme: dark)" srcset="/media/checks-dark.webp" />
+                                    <img
+                                        src="/media/checks-light.webp"
+                                        width="1000"
+                                        height="535"
+                                        loading="lazy"
+                                        alt="The list of checks: Vita on USB, USB mode, picture, connection, video plugin, version, sound and ffmpeg"
+                                    />
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>Vita Driver</h2>
+                        <p class="lead">A drive in the file manager, and the command <code>vita</code>.</p>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <div>
+                            <p>The drive works on Linux. The command works on Linux, macOS and Windows.</p>
+                        </div>
+                        <div>
+                            <p>Checks each new file before it replaces the old one.</p>
+                            <p><a href="/command-line/">Install the drive and the command line</a></p>
+                        </div>
+                    </div>
+                    <div class="wide node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <pre><b>vita put saves level.bin ux0:data/marbles/</b>
+saves -&gt; ux0:data/marbles/saves
+level.bin -&gt; ux0:data/marbles/level.bin
+
+<b>vita put -f config.txt ur0:tai/config.txt</b>
+vita: not allowed: ur0:tai/config.txt is a system file: tai holds the plugins and their configuration
+  --system changes system files, after a question
+
+<b>vita check-config config.txt</b>
+config.txt: error: line 6: ur0:tai/vitacompanion_kernel.skprx is a kernel plugin; it loads only under *KERNEL</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>Vita MCP</h2>
+                        <p class="lead">14 tools for AI agents that build homebrew.</p>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <div>
+                            <p>An agent installs a build, starts it and gets a screenshot in one call. It also reads logs and crash dumps.</p>
+                        </div>
+                        <div>
+                            <p>System files, accounts and licences stay closed.</p>
+                            <p><a href="/ai-agents/">Connect an agent</a></p>
+                        </div>
+                    </div>
+                    <div class="wide full node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <div class="halves">
+                                <i class="run"><i></i></i>
+                                <pre><b>Marbles crashed on the Vita. What happened?</b>
+crash_report game.elf
+
+pc 81130000 game.elf@1+0x0  draw_ship (src/game.c:9)
+lr 81130015 game.elf@1+0x14  draw_level (src/game.c:14)</pre>
+                                <p>
+                                    Null pointer crash: level 1, <code>first</code>, has no ship (src/game.c:5). draw_level passes it to draw_ship, which reads ship-&gt;fuel at address 0x1F0
+                                    (src/game.c:9). Fix: assign a real ship.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>The way to the Vita</h2>
+                        <p class="lead">Two plugins on the console do the work.</p>
+                    </div>
+                    <div class="wide node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <figure class="wiring">
+                                <svg class="flat" viewBox="0 0 852 226" width="852" height="226" role="img" aria-labelledby="wires">
+                                    <title id="wires">
+                                        Vita Desktop, Vita Driver and Vita MCP join one line. Over Wi-Fi it reaches VitaCompanion. Over the USB cable it reaches VitaCompanion and vitastream. Both ways
+                                        have run with a real console on Linux.
+                                    </title>
+                                    <path class="live" d="M194 118H206L268 180H610M486 180L610 56" />
+                                    <path class="live" d="M104 40H116L194 118M104 118H194M104 196H116L194 118M194 118L256 56H610" />
+                                    <g class="live">
+                                        <circle cx="104" cy="40" r="5" />
+                                        <circle cx="104" cy="118" r="5" />
+                                        <circle cx="104" cy="196" r="5" />
+                                        <circle cx="380" cy="56" r="5" />
+                                        <circle cx="610" cy="56" r="5" />
+                                        <circle cx="380" cy="180" r="5" />
+                                        <circle cx="610" cy="180" r="5" />
+                                    </g>
+                                    <g text-anchor="end">
+                                        <text x="86" y="46">Vita Desktop</text>
+                                        <text x="86" y="124">Vita Driver</text>
+                                        <text x="86" y="202">Vita MCP</text>
+                                    </g>
+                                    <g text-anchor="middle">
+                                        <text x="380" y="38">Wi-Fi</text>
+                                        <text x="380" y="208">USB cable</text>
+                                    </g>
+                                    <text x="628" y="54">VitaCompanion</text>
+                                    <text class="small" x="628" y="74">files, applications, buttons</text>
+                                    <text x="628" y="178">vitastream</text>
+                                    <text class="small" x="628" y="198">picture and sound</text>
+                                </svg>
+                                <svg class="upright" viewBox="0 0 320 410" width="320" height="410" aria-hidden="true">
+                                    <path class="live" d="M160 130V142L244 226V330L230 344" />
+                                    <path class="live" d="M50 50V62L118 130H160M160 50V130M270 50V62L202 130H160M160 130V142L76 226V344" />
+                                    <path class="live" d="M244 290L190 344H83" />
+                                    <g class="live">
+                                        <circle cx="50" cy="50" r="5" />
+                                        <circle cx="160" cy="50" r="5" />
+                                        <circle cx="270" cy="50" r="5" />
+                                        <circle cx="76" cy="236" r="5" />
+                                        <circle cx="76" cy="344" r="5" />
+                                        <circle cx="244" cy="236" r="5" />
+                                        <circle cx="230" cy="344" r="5" />
+                                    </g>
+                                    <g text-anchor="middle">
+                                        <text x="50" y="18">Vita</text>
+                                        <text x="50" y="36">Desktop</text>
+                                        <text x="160" y="18">Vita</text>
+                                        <text x="160" y="36">Driver</text>
+                                        <text x="270" y="18">Vita</text>
+                                        <text x="270" y="36">MCP</text>
+                                        <text x="76" y="374">VitaCompanion</text>
+                                        <text class="small" x="76" y="392">files, buttons</text>
+                                        <text x="240" y="374">vitastream</text>
+                                        <text class="small" x="240" y="392">picture, sound</text>
+                                    </g>
+                                    <text x="90" y="242">Wi-Fi</text>
+                                    <text x="258" y="242">USB</text>
+                                </svg>
+                                <figcaption class="legend">
+                                    <span class="ran">has run with a real console on Linux</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <div>
+                            <p>
+                                <a href="https://github.com/devnoname120/vitacompanion">VitaCompanion</a>: files, applications and buttons, over the cable or <span class="keep">Wi-Fi</span>. It has no
+                                password. Use it only in a trusted network.
+                            </p>
+                        </div>
+                        <div>
+                            <p><a href="https://github.com/devnoname120/vitastream">vitastream</a>: picture and sound, over the cable.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- A new part of the way, such as an installation from the console, is one more section.stop here. -->
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>What has run</h2>
+                        <p class="lead">One real console so far (<span class="keep">PCH-1000</span> on 3.65), from Linux.</p>
+                    </div>
+                    <div class="wide full node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <table class="stack">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Program</th>
+                                        <th scope="col">With a real console</th>
+                                        <th scope="col">Only with a simulated console</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><span class="keep">Vita Desktop</span></th>
+                                        <td data-is="With a real console">
+                                            <ul>
+                                                <li class="ran">over USB: picture and sound with vitastream 2.5, buttons, sticks, FPS mode, front touch, package installation and the file explorer</li>
+                                                <li class="ran">over <span class="keep">Wi-Fi</span>: the list of applications, and the file explorer (send, copy, replace, rename, delete)</li>
+                                            </ul>
+                                        </td>
+                                        <td data-is="Only with a simulated console">
+                                            <ul>
+                                                <li class="simulated">all of Windows 11 and macOS 15, on macOS without the drawing of the picture</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita Driver</th>
+                                        <td data-is="With a real console">
+                                            <ul>
+                                                <li class="ran">over <span class="keep">Wi-Fi</span>: files, input, screenshots and the drive</li>
+                                                <li class="ran">over USB: connection and commands</li>
+                                            </ul>
+                                        </td>
+                                        <td data-is="Only with a simulated console">
+                                            <ul>
+                                                <li class="simulated">packages and application launch from the command line</li>
+                                                <li class="simulated">all of Windows 11 and macOS 15</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita MCP</th>
+                                        <td data-is="With a real console">
+                                            <ul>
+                                                <li class="ran">over <span class="keep">Wi-Fi</span>: nine of the 14 tools</li>
+                                            </ul>
+                                        </td>
+                                        <td data-is="Only with a simulated console">
+                                            <ul>
+                                                <li class="simulated">the other five tools, USB</li>
+                                                <li class="simulated">all of Windows 11 and macOS 15</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita Setup</th>
+                                        <td data-is="With a real console">
+                                            <ul>
+                                                <li class="ran"><span class="keep">PCH-1000</span> on 3.65: install, backup, <code>vitacompanion_usb.txt</code>, undo and restart</li>
+                                            </ul>
+                                        </td>
+                                        <td data-is="Only with a simulated console">
+                                            <ul>
+                                                <li class="simulated">other models and firmware, power-cut recovery (tested in Vita3K and the simulator)</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="note">
+                                Reports from other consoles help: <a href="https://github.com/MattFor/vita-desktop/issues/new/choose">Vita Desktop</a>,
+                                <a href="https://github.com/MattFor/vita-driver/issues/new/choose">Vita Driver</a>, <a href="https://github.com/MattFor/vita-mcp/issues/new/choose">Vita MCP</a>,
+                                <a href="https://github.com/MattFor/vita-setup/issues/new/choose">Vita Setup</a>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>What stays closed</h2>
+                        <p class="lead">No program here changes the firmware.</p>
+                    </div>
+                    <div class="pair node">
+                        <i class="pad"></i>
+                        <ul>
+                            <li>The partitions of the firmware are out of reach.</li>
+                            <li>Plugins change only with <code class="keep">vita put --system</code>, after a question.</li>
+                            <li>Packages that can change the firmware are refused. Only <code class="keep">vita install --allow-dangerous</code> takes them.</li>
+                        </ul>
+                        <ul>
+                            <li>Account and licence files are copied only with <code class="keep">vita get --private</code>.</li>
+                            <li>The search on <span class="keep">Wi-Fi</span> starts only on request.</li>
+                            <li>No check proves that a package is harmless. Install only packages from trusted authors, and keep copies of important files.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="stop">
+                    <div class="sign node">
+                        <i class="pad"></i>
+                        <i class="stub"></i>
+                        <h2>Source code</h2>
+                        <p class="lead">Written in Rust and C, under the MIT licence.</p>
+                    </div>
+                    <div class="wide full node">
+                        <i class="contact"></i>
+                        <div class="sheet">
+                            <i class="edge"></i>
+                            <table class="stack">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Program</th>
+                                        <th scope="col">Version</th>
+                                        <th scope="col">Source</th>
+                                        <th scope="col">Packages</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Vita Desktop</th>
+                                        <td data-is="Version"><a href="https://github.com/MattFor/vita-desktop/releases/latest">1.0.0</a></td>
+                                        <td data-is="Source">
+                                            <a href="https://github.com/MattFor/vita-desktop">GitHub</a>,
+                                            <a href="https://codeberg.org/MattFor/vita-desktop">Codeberg</a>
+                                        </td>
+                                        <td data-is="Packages"><a href="https://github.com/MattFor/vita-desktop/releases/latest">GitHub releases</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita Driver</th>
+                                        <td data-is="Version"><a href="https://github.com/MattFor/vita-driver/releases/latest">1.1.0</a></td>
+                                        <td data-is="Source">
+                                            <a href="https://github.com/MattFor/vita-driver">GitHub</a>,
+                                            <a href="https://codeberg.org/MattFor/vita-driver">Codeberg</a>
+                                        </td>
+                                        <td data-is="Packages"><a href="https://crates.io/crates/vita-driver-cli">crates.io</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita MCP</th>
+                                        <td data-is="Version"><a href="https://github.com/MattFor/vita-mcp/releases/latest">1.0.1</a></td>
+                                        <td data-is="Source">
+                                            <a href="https://github.com/MattFor/vita-mcp">GitHub</a>,
+                                            <a href="https://codeberg.org/MattFor/vita-mcp">Codeberg</a>
+                                        </td>
+                                        <td data-is="Packages"><a href="https://crates.io/crates/vita-mcp">crates.io</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vita Setup</th>
+                                        <td data-is="Version"><a href="https://github.com/MattFor/vita-setup/releases/latest">1.0.0</a></td>
+                                        <td data-is="Source">
+                                            <a href="https://github.com/MattFor/vita-setup">GitHub</a>,
+                                            <a href="https://codeberg.org/MattFor/vita-setup">Codeberg</a>
+                                        </td>
+                                        <td data-is="Packages"><a href="https://github.com/MattFor/vita-setup/releases/latest/download/vita-setup.vpk">vita-setup.vpk</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stop last" id="route" hidden>
+                    <div class="sign node">
+                        <i class="pad"></i><i class="stub"></i>
+                        <h2>Route the trace</h2>
+                        <p class="lead">A game. Reach the pads. Do not touch the trace or the edge.</p>
+                    </div>
+                    <div class="wide full node">
+                        <i class="contact"></i>
+                        <div class="sheet"><i class="edge"></i></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="parts">
+                <div class="fan" aria-hidden="true">
+                    <i class="run"><i></i></i><i class="run"><i></i></i><i class="run"><i></i></i><i class="run"><i></i></i>
+                </div>
+                <div class="groups">
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Programs</h2>
+                        <ul>
+                            <li><a href="https://github.com/MattFor/vita-desktop">Vita Desktop</a></li>
+                            <li><a href="https://github.com/MattFor/vita-driver">Vita Driver</a></li>
+                            <li><a href="https://github.com/MattFor/vita-mcp">Vita MCP</a></li>
+                            <li><a href="https://github.com/MattFor/vita-setup">Vita Setup</a></li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>MattFor</h2>
+                        <ul>
+                            <li><a href="https://mattfor.com/">mattfor.com</a></li>
+                            <li><a href="https://github.com/MattFor">GitHub</a></li>
+                            <li><a href="https://codeberg.org/MattFor">Codeberg</a></li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Ko-fi</h2>
+                        <ul>
+                            <li>
+                                Support my work through my <a href="https://ko-fi.com/mattfor"><span class="keep">Ko-fi</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="node">
+                        <i class="pad"></i>
+                        <h2>Licences</h2>
+                        <ul>
+                            <li>Programs and site: <a href="https://github.com/MattFor/vita-desktop/blob/master/LICENSE">MIT</a></li>
+                            <li>Barlow Semi Condensed: <a href="/fonts/OFL.txt">SIL Open Font License</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="marks">
+                    PlayStation and PS Vita are trademarks of <a href="https://sonyinteractive.com/en/">Sony Interactive Entertainment Inc.</a> This project is not affiliated with or endorsed by Sony.
+                </p>
+            </div>
+            <svg class="end broad" viewBox="0 0 1080 296" aria-hidden="true">
+                <path class="slot" d="M62 248V295H1018V248Z" />
+                <g class="card">
+                    <path class="board" d="M8 204H84V252L94 262H663V230H677V262H986L996 252V204H1072" />
+                    <path class="line" d="M198 141H318M882 141H762M350 141H509M730 141H571" />
+                    <path class="lit" pathLength="1" d="M198 141H318" />
+                    <path class="lit" pathLength="1" d="M882 141H762" />
+                    <path class="lit" pathLength="1" d="M350 141H509" />
+                    <path class="lit" pathLength="1" d="M730 141H571" />
+                    <path class="line fan" d="M135 -12V118M945 -12V118M405 -12V2L393 14H172L160 26V103L198 141M675 -12V2L687 14H908L920 26V103L882 141" />
+                    <path class="lit fan" pathLength="1" d="M135 -12V118" />
+                    <path class="lit fan" pathLength="1" d="M945 -12V118" />
+                    <path class="lit fan" pathLength="1" d="M405 -12V2L393 14H172L160 26V103L198 141" />
+                    <path class="lit fan" pathLength="1" d="M675 -12V2L687 14H908L920 26V103L882 141" />
+                    <path class="line side" d="M10 100L51 141H198M1070 100L1029 141H882" />
+                    <path class="lit side" pathLength="1" d="M10 100L51 141H198" />
+                    <path class="lit side" pathLength="1" d="M1070 100L1029 141H882" />
+                    <path
+                        class="line"
+                        d="M230 141L250 161V216M850 141L830 161V216M270 141L290 161V216M810 141L790 161V216M370 141L390 161V216M710 141L690 161V216M410 141L430 161V216M670 141L650 161V216M518 166V182L490 210V216M562 166V182L590 210V216M530 166V216M550 166V216"
+                    />
+                    <path class="lit late" pathLength="1" d="M230 141L250 161V216" />
+                    <path class="lit late" pathLength="1" d="M850 141L830 161V216" />
+                    <path class="lit late" pathLength="1" d="M270 141L290 161V216" />
+                    <path class="lit late" pathLength="1" d="M810 141L790 161V216" />
+                    <path class="lit late" pathLength="1" d="M370 141L390 161V216" />
+                    <path class="lit late" pathLength="1" d="M710 141L690 161V216" />
+                    <path class="lit late" pathLength="1" d="M410 141L430 161V216" />
+                    <path class="lit late" pathLength="1" d="M670 141L650 161V216" />
+                    <path class="lit late" pathLength="1" d="M518 166V182L490 210V216" />
+                    <path class="lit late" pathLength="1" d="M562 166V182L590 210V216" />
+                    <path class="lit late" pathLength="1" d="M530 166V216" />
+                    <path class="lit late" pathLength="1" d="M550 166V216" />
+                    <path class="line fan" d="M135 118L110 143V216M945 118L970 143V216M135 118L150 133V216M945 118L930 133V216M150 133L190 173V216M930 133L890 173V216" />
+                    <path class="lit late fan" pathLength="1" d="M135 118L110 143V216" />
+                    <path class="lit late fan" pathLength="1" d="M945 118L970 143V216" />
+                    <path class="lit late fan" pathLength="1" d="M135 118L150 133V216" />
+                    <path class="lit late fan" pathLength="1" d="M945 118L930 133V216" />
+                    <path class="lit late fan" pathLength="1" d="M150 133L190 173V216" />
+                    <path class="lit late fan" pathLength="1" d="M930 133L890 173V216" />
+                    <path class="line side" d="M90 141L110 161V216M990 141L970 161V216M130 141L150 161V216M950 141L930 161V216M170 141L190 161V216M910 141L890 161V216" />
+                    <path class="lit late side" pathLength="1" d="M90 141L110 161V216" />
+                    <path class="lit late side" pathLength="1" d="M990 141L970 161V216" />
+                    <path class="lit late side" pathLength="1" d="M130 141L150 161V216" />
+                    <path class="lit late side" pathLength="1" d="M950 141L930 161V216" />
+                    <path class="lit late side" pathLength="1" d="M170 141L190 161V216" />
+                    <path class="lit late side" pathLength="1" d="M910 141L890 161V216" />
+                    <path
+                        class="part"
+                        d="M318 135H350V147H318ZM762 135H730V147H762ZM325 135V147M755 135V147M343 135V147M737 135V147M453 172H467V178H453ZM627 172H613V178H627ZM453 184H467V190H453ZM627 184H613V190H627ZM509 116H563L571 124V166H509Z"
+                    />
+                    <path
+                        class="v"
+                        fill-rule="evenodd"
+                        transform="translate(515.3 117.2) scale(0.193)"
+                        d="M48 91.7A32 32 0 1 1 80 91.7V121.4L128 169.4L176 121.4V91.7A32 32 0 1 1 208 91.7V134.6L128 214.6L48 134.6ZM64 52A12 12 0 1 0 64 76A12 12 0 1 0 64 52ZM192 52A12 12 0 1 0 192 76A12 12 0 1 0 192 52Z"
+                    />
+                    <circle class="hole" cx="30" cy="176" r="10" />
+                    <circle class="hole" cx="1050" cy="176" r="10" />
+                    <circle class="hole side" cx="1070" cy="96" r="6" />
+                    <text x="540" y="104">vita.mattfor.com</text>
+                    <path
+                        class="pin"
+                        d="M104 216h12v34h-12zM124 216h12v34h-12zM144 216h12v34h-12zM164 216h12v34h-12zM184 216h12v34h-12zM204 216h12v34h-12zM224 216h12v34h-12zM244 216h12v34h-12zM264 216h12v34h-12zM284 216h12v34h-12zM304 216h12v34h-12zM324 216h12v34h-12zM344 216h12v34h-12zM364 216h12v34h-12zM384 216h12v34h-12zM404 216h12v34h-12zM424 216h12v34h-12zM444 216h12v34h-12zM464 216h12v34h-12zM484 216h12v34h-12zM504 216h12v34h-12zM524 216h12v34h-12zM544 216h12v34h-12zM564 216h12v34h-12zM584 216h12v34h-12zM604 216h12v34h-12zM624 216h12v34h-12zM644 216h12v34h-12zM684 216h12v34h-12zM704 216h12v34h-12zM724 216h12v34h-12zM744 216h12v34h-12zM764 216h12v34h-12zM784 216h12v34h-12zM804 216h12v34h-12zM824 216h12v34h-12zM844 216h12v34h-12zM864 216h12v34h-12zM884 216h12v34h-12zM904 216h12v34h-12zM924 216h12v34h-12zM944 216h12v34h-12zM964 216h12v34h-12z"
+                    />
+                    <clipPath id="broad-pins">
+                        <path
+                            d="M104 216h12v34h-12zM124 216h12v34h-12zM144 216h12v34h-12zM164 216h12v34h-12zM184 216h12v34h-12zM204 216h12v34h-12zM224 216h12v34h-12zM244 216h12v34h-12zM264 216h12v34h-12zM284 216h12v34h-12zM304 216h12v34h-12zM324 216h12v34h-12zM344 216h12v34h-12zM364 216h12v34h-12zM384 216h12v34h-12zM404 216h12v34h-12zM424 216h12v34h-12zM444 216h12v34h-12zM464 216h12v34h-12zM484 216h12v34h-12zM504 216h12v34h-12zM524 216h12v34h-12zM544 216h12v34h-12zM564 216h12v34h-12zM584 216h12v34h-12zM604 216h12v34h-12zM624 216h12v34h-12zM644 216h12v34h-12zM684 216h12v34h-12zM704 216h12v34h-12zM724 216h12v34h-12zM744 216h12v34h-12zM764 216h12v34h-12zM784 216h12v34h-12zM804 216h12v34h-12zM824 216h12v34h-12zM844 216h12v34h-12zM864 216h12v34h-12zM884 216h12v34h-12zM904 216h12v34h-12zM924 216h12v34h-12zM944 216h12v34h-12zM964 216h12v34h-12z"
+                        />
+                    </clipPath>
+                    <g clip-path="url(#broad-pins)">
+                        <path class="lit pins" pathLength="1" stroke-width="34" d="M540 233H84" />
+                        <path class="lit pins" pathLength="1" stroke-width="34" d="M540 233H996" />
+                    </g>
+                </g>
+                <path class="slot front" d="M62 254H1018V295H62Z" />
+                <path class="slot" d="M76 265H1004" /></svg
+            ><svg class="end slim" viewBox="0 0 358 172" aria-hidden="true">
+                <path class="slot" d="M22 130V171H336V130Z" />
+                <g class="card">
+                    <path class="board" d="M3 94H35V130L43 138H222V118H236V138H315L323 130V94H355" />
+                    <path class="line" d="M6.5 0V18L40.5 52H86M351.5 0V18L317.5 52H272M110 52H156M248 52H202" />
+                    <path class="lit" pathLength="1" d="M6.5 0V18L40.5 52H86" />
+                    <path class="lit" pathLength="1" d="M351.5 0V18L317.5 52H272" />
+                    <path class="lit" pathLength="1" d="M110 52H156" />
+                    <path class="lit" pathLength="1" d="M248 52H202" />
+                    <path class="line" d="M49 52L69 72V104M309 52L289 72V104M129 52L149 72V104M229 52L209 72V104M169 71V104M189 71V104" />
+                    <path class="lit late" pathLength="1" d="M49 52L69 72V104" />
+                    <path class="lit late" pathLength="1" d="M309 52L289 72V104" />
+                    <path class="lit late" pathLength="1" d="M129 52L149 72V104" />
+                    <path class="lit late" pathLength="1" d="M229 52L209 72V104" />
+                    <path class="lit late" pathLength="1" d="M169 71V104" />
+                    <path class="lit late" pathLength="1" d="M189 71V104" />
+                    <path class="part" d="M86 47H110V57H86ZM272 47H248V57H272ZM92 47V57M266 47V57M104 47V57M254 47V57M156 33H194L202 41V71H156Z" />
+                    <path
+                        class="v"
+                        fill-rule="evenodd"
+                        transform="translate(163 36.6) scale(0.125)"
+                        d="M48 91.7A32 32 0 1 1 80 91.7V121.4L128 169.4L176 121.4V91.7A32 32 0 1 1 208 91.7V134.6L128 214.6L48 134.6ZM64 52A12 12 0 1 0 64 76A12 12 0 1 0 64 52ZM192 52A12 12 0 1 0 192 76A12 12 0 1 0 192 52Z"
+                    />
+                    <circle class="hole" cx="16" cy="78" r="7" />
+                    <circle class="hole" cx="342" cy="78" r="7" />
+                    <circle class="hole" cx="351.5" cy="6" r="5" />
+                    <text x="179" y="20">vita.mattfor.com</text>
+                    <path
+                        class="pin"
+                        d="M43 104h12v26h-12zM63 104h12v26h-12zM83 104h12v26h-12zM103 104h12v26h-12zM123 104h12v26h-12zM143 104h12v26h-12zM163 104h12v26h-12zM183 104h12v26h-12zM203 104h12v26h-12zM243 104h12v26h-12zM263 104h12v26h-12zM283 104h12v26h-12zM303 104h12v26h-12z"
+                    />
+                    <clipPath id="slim-pins">
+                        <path
+                            d="M43 104h12v26h-12zM63 104h12v26h-12zM83 104h12v26h-12zM103 104h12v26h-12zM123 104h12v26h-12zM143 104h12v26h-12zM163 104h12v26h-12zM183 104h12v26h-12zM203 104h12v26h-12zM243 104h12v26h-12zM263 104h12v26h-12zM283 104h12v26h-12zM303 104h12v26h-12z"
+                        />
+                    </clipPath>
+                    <g clip-path="url(#slim-pins)">
+                        <path class="lit pins" pathLength="1" stroke-width="26" d="M179 117H35" />
+                        <path class="lit pins" pathLength="1" stroke-width="26" d="M179 117H323" />
+                    </g>
+                </g>
+                <path class="slot front" d="M22 136H336V171H22Z" />
+                <path class="slot" d="M36 147H322" />
+            </svg>
+        </footer>
+    </body>
+</html>

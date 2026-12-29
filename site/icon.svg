@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Vita Desktop</title>
+  <!-- A board with one cut corner, and a trace that joins two pads: the computer and the console. -->
+  <path fill="#0c2226" d="M0 0H208L256 48V256H0Z"/>
+  <path fill="#e2b253" fill-rule="evenodd" d="
+    M48 91.71A32 32 0 1 1 80 91.71V121.37L128 169.37L176 121.37V91.71A32 32 0 1 1 208 91.71V134.63L128 214.63L48 134.63Z
+    M64 52A12 12 0 1 0 64 76A12 12 0 1 0 64 52Z
+    M192 52A12 12 0 1 0 192 76A12 12 0 1 0 192 52Z"/>
+</svg>
