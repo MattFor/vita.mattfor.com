@@ -1,0 +1,31 @@
+# vita.mattfor.com
+
+> Open-source programs by MattFor to use a modded PlayStation Vita from a computer: Vita Desktop, Vita Driver, Vita MCP and Vita Setup.
+
+Four programs written in Rust and C under the MIT licence for a modded PS Vita or PS TV. They use VitaCompanion 1.13+ for files, applications and buttons over USB or Wi-Fi, and vitastream 2.5+ for screen and sound over USB. Vita Desktop runs on Linux, Windows and macOS. Vita Driver provides a Linux FUSE drive, a daemon and the `vita` command on Linux, macOS and Windows. Vita MCP exposes 14 Model Context Protocol tools for AI agents. Vita Setup installs both console plugins with `config.txt` backup and undo.
+
+## Pages
+
+- [Overview](https://vita.mattfor.com/): Interactive Vita Desktop simulation, program summaries, hardware test status, safety limits and releases.
+- [Set up the Vita](https://vita.mattfor.com/set-up/): Console set-up with Vita Setup QR code or manual steps, Linux udev rule, troubleshooting and removal.
+- [Drive and command line](https://vita.mattfor.com/command-line/): Vita Driver installation, Linux drive, `vita` commands, crash dump decoding, scripting and Rust libraries.
+- [A PS Vita for AI agents](https://vita.mattfor.com/ai-agents/): Vita MCP installation, client configuration, 14 tool descriptions and safety limits.
+
+## Source and Documentation
+
+- [Vita Desktop](https://github.com/MattFor/vita-desktop): Source on GitHub, [Codeberg mirror](https://codeberg.org/MattFor/vita-desktop), [install guide](https://github.com/MattFor/vita-desktop/blob/master/docs/install.md) and [usage guide](https://github.com/MattFor/vita-desktop/blob/master/docs/usage.md).
+- [Vita Driver](https://github.com/MattFor/vita-driver): Source on GitHub, [Codeberg mirror](https://codeberg.org/MattFor/vita-driver), [install guide](https://github.com/MattFor/vita-driver/blob/master/docs/install.md) and [usage guide](https://github.com/MattFor/vita-driver/blob/master/docs/usage.md).
+- [Vita MCP](https://github.com/MattFor/vita-mcp): Source on GitHub, [Codeberg mirror](https://codeberg.org/MattFor/vita-mcp), [install guide](https://github.com/MattFor/vita-mcp/blob/master/docs/install.md) and [usage guide](https://github.com/MattFor/vita-mcp/blob/master/docs/usage.md).
+- [Vita Setup](https://github.com/MattFor/vita-setup): Source on GitHub, [Codeberg mirror](https://codeberg.org/MattFor/vita-setup), [how it works](https://github.com/MattFor/vita-setup/blob/master/docs/how-it-works.md) and [rescue guide](https://github.com/MattFor/vita-setup/blob/master/docs/rescue.md).
+
+## Downloads and Packages
+
+- [Vita Desktop 1.0.0](https://github.com/MattFor/vita-desktop/releases/latest): Linux AppImage, `.deb`, `.rpm`, tarball, Windows installers and macOS `.dmg`.
+- [Vita Driver 1.1.0](https://github.com/MattFor/vita-driver/releases/latest): Linux packages, static binaries and [vita-driver-cli](https://crates.io/crates/vita-driver-cli) on crates.io ([vita-link](https://crates.io/crates/vita-link), [vita-formats](https://crates.io/crates/vita-formats), [vita-fs](https://crates.io/crates/vita-fs), [vitad](https://crates.io/crates/vitad)).
+- [Vita MCP 1.0.1](https://github.com/MattFor/vita-mcp/releases/latest): Static Linux binaries and [vita-mcp](https://crates.io/crates/vita-mcp) on crates.io.
+- [Vita Setup 1.0.0](https://github.com/MattFor/vita-setup/releases/latest): Direct VPK download at [vita-setup.vpk](https://github.com/MattFor/vita-setup/releases/latest/download/vita-setup.vpk).
+
+## Console Plugins
+
+- [VitaCompanion](https://github.com/devnoname120/vitacompanion): Third-party MIT plugin for files, applications and buttons over USB or Wi-Fi.
+- [vitastream](https://github.com/devnoname120/vitastream): Third-party GPL-3.0 plugin for screen and sound over USB.
