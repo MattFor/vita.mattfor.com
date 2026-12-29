@@ -5,7 +5,7 @@
 
 The website of Vita Desktop, Vita Driver, Vita MCP and Vita Setup, free programs that control a modded PlayStation Vita from a computer.
 
-![Four pages of vita.mattfor.com in dark and light themes: the overview with the interactive Vita Desktop simulation, console set-up, command line reference and AI agent guide](docs/images/showcase.png)
+![Four pages of vita.mattfor.com in the dark theme: the window of Vita Desktop at work, console set-up, the drive and command line, and the server for AI agents](docs/images/showcase.gif)
 
 ## Features
 
