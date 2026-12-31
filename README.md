@@ -45,4 +45,4 @@ npx --yes prettier@3.9.6 --check .
 
 MIT, see [LICENSE](LICENSE). By [MattFor](https://github.com/MattFor).
 
-Barlow Semi Condensed is licensed under the [SIL Open Font License](site/fonts/OFL.txt). PlayStation and PS Vita are trademarks of Sony Interactive Entertainment Inc. This project is not affiliated with or endorsed by Sony.
+[Barlow Semi Condensed](https://github.com/jpt/barlow) is licensed under the [SIL Open Font License](site/fonts/OFL.txt). PlayStation and PS Vita are trademarks of [Sony Interactive Entertainment](https://sonyinteractive.com/en/) Inc. This project is not affiliated with or endorsed by Sony.
