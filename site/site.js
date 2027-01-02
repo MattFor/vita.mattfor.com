@@ -1,5 +1,5 @@
 // The pages are complete without this file. It lights the trace and the parts it has reached, changes pages without a
-// new load, adds the buttons that copy commands, and starts the window and the game of the start page.
+// new load, adds the buttons that copy commands, and starts the window of the start page.
 
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -77,17 +77,11 @@ function addCopy(block) {
 
 async function prepare(main) {
     main.querySelectorAll('.copy').forEach(addCopy);
-    const parts = [
-        ['#window', '/window/window.js'],
-        ['#route', '/route.js']
-    ];
-    for (const [name, file] of parts) {
-        const part = main.querySelector(name);
-        if (part) (await import(file)).mount(part);
-    }
+    const part = main.querySelector('#window');
+    if (part) (await import('/window/window.js')).mount(part);
 }
 
-// Pages. Each one stays as it was left, so the window and the game go on where they were.
+// Pages. Each one stays as it was left, so the window goes on where it was.
 
 const links = [...document.querySelectorAll('.top nav a')];
 const first = { title: document.title, main: document.querySelector('main'), sheets: sheetsOf(document) };
